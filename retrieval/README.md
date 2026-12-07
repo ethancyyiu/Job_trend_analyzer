@@ -70,12 +70,9 @@ after a fresh export to encode only changed postings. `search --mode` accepts
 top 100 keyword and semantic hits, with metadata filters applied to both.
 Exact cosine search is still local and CPU-bound; this is not a production API.
 
-For full local backfill, run `retrieval.cli build` without sample flags in a
-background worker. Repeating it embeds only missing or changed content. Search
-supports category, company, location, skill and posting-date filters. A search
-over the full catalog requires a full local backfill first; until then only
-cached records are returned. A production API endpoint and PostgreSQL store
-are deliberately deferred until migration approval and service sizing.
+Search supports category, company, location, skill and posting-date filters.
+A production API endpoint and PostgreSQL store are deferred until migration
+review and service sizing.
 
 ## Model choice
 

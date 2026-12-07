@@ -33,33 +33,26 @@ def main() -> None:
     parser.add_argument("--skill", action="append", default=[])
     parser.add_argument("--posted-after")
     args = parser.parse_args()
+    if args.command == "search" and not args.query:
+        parser.error("search requires --query")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    if args.snapshot:
+        batches = read_snapshot(args.snapshot)
+    elif args.sample_per_category:
+        batches = (read_balanced_sample(per_category=args.sample_per_category,
+                                        canada_only=args.canada_only, max_id=args.max_id),)
+    else:
+        batches = read_jobs(canada_only=args.canada_only, max_id=args.max_id)
+    jobs = chain.from_iterable(batches)
     embedder = LocalEmbedder(MODELS[args.model])
     store = SQLiteEmbeddingStore(args.cache)
     try:
         if args.command == "build":
-            if args.snapshot:
-                jobs = chain.from_iterable(read_snapshot(args.snapshot))
-            elif args.sample_per_category:
-                jobs = read_balanced_sample(per_category=args.sample_per_category,
-                                            canada_only=args.canada_only, max_id=args.max_id)
-            else:
-                jobs = chain.from_iterable(read_jobs(canada_only=args.canada_only,
-                                                     max_id=args.max_id))
             print(json.dumps({"model_id": embedder.spec.model_id,
                               "preprocess_version": PREPROCESS_VERSION,
                               **embed_missing(jobs, store, embedder)}, indent=2))
         else:
-            if not args.query:
-                parser.error("search requires --query")
-            if args.snapshot:
-                jobs = [job for batch in read_snapshot(args.snapshot) for job in batch]
-            elif args.sample_per_category:
-                jobs = read_balanced_sample(per_category=args.sample_per_category,
-                                            canada_only=args.canada_only, max_id=args.max_id)
-            else:
-                jobs = [job for batch in read_jobs(canada_only=args.canada_only,
-                                                  max_id=args.max_id) for job in batch]
+            jobs = list(jobs)
             filters = dict(category=args.category, company=args.company,
                            location=args.location, skills=tuple(args.skill),
                            posted_after=args.posted_after)

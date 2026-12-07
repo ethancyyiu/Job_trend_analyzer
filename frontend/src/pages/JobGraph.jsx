@@ -5,12 +5,12 @@ import './JobGraph.css'
 const API_BASE = import.meta.env.VITE_API_URL || ''
 const EMPTY = []
 const COLORS = {
-  'software engineer': '#65d7f4',
-  'data engineer': '#9b8cf7',
-  'machine learning engineer': '#f8a45a',
-  'data scientist': '#f472b6',
-  'data analyst': '#80d7a2',
-  others: '#f5ce6c',
+  'software engineer': '#087eaa',
+  'data engineer': '#7259c5',
+  'machine learning engineer': '#cc7130',
+  'data scientist': '#ca4f89',
+  'data analyst': '#258967',
+  others: '#a77b16',
 }
 const categoryName = (category) => category && category !== 'others' ? category : 'Other roles'
 const colorFor = (category) => COLORS[category] || COLORS.others
@@ -36,7 +36,7 @@ const aimAt = (graph, node, reducedMotion) => {
 }
 
 export default function JobGraph() {
-  const [limit, setLimit] = useState(200)
+  const [limit, setLimit] = useState(60)
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -53,20 +53,28 @@ export default function JobGraph() {
   const [fullScreen, setFullScreen] = useState(false)
   const [webgl] = useState(supportsWebGL)
   const [graphError, setGraphError] = useState(false)
+  const [zoomLevel, setZoomLevel] = useState(50)
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const canvasRef = useRef(null)
   const stageRef = useRef(null)
   const graphRef = useRef(null)
+  const graphModuleRef = useRef(null)
+  const visibleGraphRef = useRef({ nodes: EMPTY, links: EMPTY })
+  const baseDistanceRef = useRef(null)
   const highlightRef = useRef({ selectedId: null, neighbours: new Set() })
 
   useEffect(() => {
     const controller = new AbortController()
+    if (webgl && !graphModuleRef.current) {
+      graphModuleRef.current = import('3d-force-graph')
+      graphModuleRef.current.catch(() => {})
+    }
     axios.get(`${API_BASE}/job-graph`, { params: { limit }, signal: controller.signal })
       .then((response) => { setData(response.data); setError(''); setSelectedId(null); setComparison([]) })
       .catch((requestError) => { if (requestError.code !== 'ERR_CANCELED') setError('The job network could not be loaded. Please try again.') })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
-  }, [limit, retry])
+  }, [limit, retry, webgl])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDeferredSearch(search), 220)
@@ -101,43 +109,68 @@ export default function JobGraph() {
   const neighbours = useMemo(() => new Set(links.flatMap((link) => link.source === selectedId ? [link.target] : link.target === selectedId ? [link.source] : [])), [links, selectedId])
   const selectedLinks = useMemo(() => links.filter((link) => link.source === selectedId || link.target === selectedId).sort((a, b) => b.score - a.score), [links, selectedId])
   useEffect(() => {
+    visibleGraphRef.current = { nodes: visibleNodes, links: visibleLinks }
+    if (graphRef.current) graphRef.current.graphData({ nodes: visibleNodes.map((node) => ({ ...node })), links: visibleLinks.map((link) => ({ ...link })) })
+  }, [visibleNodes, visibleLinks])
+  useEffect(() => {
     const element = canvasRef.current
-    if (!webgl || !data || !visibleNodes.length || !element) return undefined
+    if (!webgl || !data?.nodes.length || !element) return undefined
     let graph
     let observer
+    let syncZoom
     let cancelled = false
-    import('3d-force-graph').then(({ default: ForceGraph3D }) => {
+    graphModuleRef.current.then(({ default: ForceGraph3D }) => {
       if (cancelled) return
       try {
         graph = new ForceGraph3D(element, { controlType: 'orbit', rendererConfig: { antialias: false, alpha: true } })
         graphRef.current = graph
-        graph.backgroundColor('#0b1524').showNavInfo(false)
+        baseDistanceRef.current = null
+        let fitted = false
+        syncZoom = () => {
+          if (!baseDistanceRef.current) return
+          const camera = graph.cameraPosition()
+          const target = graph.controls().target
+          const distance = Math.hypot(camera.x - target.x, camera.y - target.y, camera.z - target.z)
+          const level = Math.max(0, Math.min(100, Math.round(50 + 25 * Math.log2(baseDistanceRef.current / distance))))
+          setZoomLevel((current) => Math.abs(current - level) >= 2 ? level : current)
+        }
+        graph.backgroundColor('rgba(0, 0, 0, 0)').showNavInfo(false)
           .nodeId('id').nodeLabel((node) => `${escapeHtml(node.title)}<br>${escapeHtml(node.company || 'Company not listed')}`)
           .nodeColor((node) => {
             const { selectedId: current, neighbours: nearby } = highlightRef.current
-            return current && node.id !== current && !nearby.has(node.id) ? '#344050' : node.id === current ? '#ffffff' : colorFor(node.category)
+            return current && node.id !== current && !nearby.has(node.id) ? '#a9bbc9' : node.id === current ? '#172f48' : colorFor(node.category)
           })
-          .nodeRelSize(limit === 200 ? 11 : 7).nodeVal((node) => node.id === highlightRef.current.selectedId ? (limit === 200 ? 30 : 12) : (limit === 200 ? 16 : 8))
-          .nodeOpacity(.96).nodeResolution(8)
+          .nodeRelSize(limit === 200 ? 4.5 : 5.5).nodeVal((node) => node.id === highlightRef.current.selectedId ? 8 : 5)
+          .nodeOpacity(.96).nodeResolution(6)
           .linkColor((link) => {
             const { selectedId: current } = highlightRef.current
-            return current && link.source.id !== current && link.target.id !== current ? '#273344' : link.score >= .72 ? '#a7d8ed' : '#718da3'
+            return current && link.source.id !== current && link.target.id !== current ? '#bacbd7' : link.score >= .72 ? '#4c7894' : '#91aabd'
           })
-          .linkWidth((link) => link.score >= .72 ? (limit === 200 ? 2.5 : 1.8) : (limit === 200 ? 1.3 : .8)).linkOpacity(.7)
+          .linkWidth((link) => link.score >= .72 ? 1.8 : .8).linkOpacity(.75)
           .onNodeClick((node) => {
             setSelectedId(node.id)
             aimAt(graph, node, reducedMotion)
           })
-          .warmupTicks(reducedMotion ? 90 : 40).cooldownTicks(reducedMotion ? 0 : 90).cooldownTime(4000)
-          .onEngineStop(() => { if (!highlightRef.current.selectedId) graph.zoomToFit(reducedMotion ? 0 : 450, 55) })
+          .warmupTicks(reducedMotion ? 30 : 20).cooldownTicks(reducedMotion ? 0 : 55).cooldownTime(2200)
+          .onEngineStop(() => {
+            if (fitted || highlightRef.current.selectedId) return
+            fitted = true
+            graph.zoomToFit(0, 65)
+            const camera = graph.cameraPosition()
+            const target = graph.controls().target
+            baseDistanceRef.current = Math.hypot(camera.x - target.x, camera.y - target.y, camera.z - target.z)
+            setZoomLevel(50)
+          })
         graph.d3Force('charge').strength(-105)
         graph.d3Force('link').distance((link) => 170 - link.score * 145)
         const resize = () => graph.width(element.clientWidth).height(element.clientHeight)
         observer = new ResizeObserver(resize)
         observer.observe(element)
-        graph.graphData({ nodes: visibleNodes.map((node) => ({ ...node })), links: visibleLinks.map((link) => ({ ...link })) })
         resize()
-        if (graph.renderer) graph.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+        if (graph.renderer) graph.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25))
+        graph.controls().addEventListener('change', syncZoom)
+        const visible = visibleGraphRef.current
+        graph.graphData({ nodes: visible.nodes.map((node) => ({ ...node })), links: visible.links.map((link) => ({ ...link })) })
       } catch (setupError) {
         console.warn('Job graph could not initialize', setupError)
         setGraphError(true)
@@ -146,12 +179,13 @@ export default function JobGraph() {
     return () => {
       cancelled = true
       observer?.disconnect()
+      if (graph && syncZoom) graph.controls().removeEventListener('change', syncZoom)
       graph?.pauseAnimation()
       graph?._destructor?.()
       if (graphRef.current === graph) graphRef.current = null
       element.replaceChildren()
     }
-  }, [data, visibleNodes, visibleLinks, webgl, reducedMotion, limit])
+  }, [data, webgl, reducedMotion, limit])
 
   useEffect(() => {
     highlightRef.current = { selectedId, neighbours }
@@ -165,7 +199,29 @@ export default function JobGraph() {
     }
   }
   const toggleCompare = (id) => setComparison((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current.slice(-1), id])
-  const resetView = () => { setSelectedId(null); graphRef.current?.zoomToFit(reducedMotion ? 0 : 550, 55) }
+  const setZoom = (value) => {
+    const graph = graphRef.current
+    if (!graph) return
+    const level = Math.max(0, Math.min(100, Number(value)))
+    const camera = graph.cameraPosition()
+    const target = graph.controls().target
+    const dx = camera.x - target.x, dy = camera.y - target.y, dz = camera.z - target.z
+    const distance = Math.hypot(dx, dy, dz) || 1
+    baseDistanceRef.current ||= distance
+    const nextDistance = baseDistanceRef.current / 2 ** ((level - 50) / 25)
+    graph.cameraPosition({ x: target.x + dx * nextDistance / distance, y: target.y + dy * nextDistance / distance, z: target.z + dz * nextDistance / distance }, target, 0)
+    setZoomLevel(level)
+  }
+  const resetView = () => {
+    setSelectedId(null)
+    const graph = graphRef.current
+    if (!graph) return
+    graph.zoomToFit(0, 65)
+    const camera = graph.cameraPosition()
+    const target = graph.controls().target
+    baseDistanceRef.current = Math.hypot(camera.x - target.x, camera.y - target.y, camera.z - target.z)
+    setZoomLevel(50)
+  }
   const toggleFullscreen = async () => {
     if (!document.fullscreenEnabled) return
     if (document.fullscreenElement) await document.exitFullscreen()
@@ -193,7 +249,8 @@ export default function JobGraph() {
           {!loading && data && !nodes.length && <div className="network-state">No recent postings are available yet.</div>}
           {data && nodes.length > 0 && !visibleNodes.length && <div className="network-state">No roles match these filters. Try another search.</div>}
           {data && visibleNodes.length > 0 && (!webgl || graphError) && <div className="network-state network-fallback"><strong>3D view unavailable in this browser</strong><p>Explore the same jobs and connections in the role list beside the graph.</p></div>}
-          {data && webgl && !graphError && visibleNodes.length > 0 && <div className="network-canvas" ref={canvasRef} aria-label="Interactive 3D job similarity graph" />}
+          {data && webgl && !graphError && nodes.length > 0 && <div className="network-canvas" ref={canvasRef} aria-label="Interactive 3D job similarity graph" />}
+          {data && webgl && !graphError && nodes.length > 0 && <div className="network-zoom" aria-label="Graph zoom controls"><button type="button" aria-label="Zoom in" onClick={() => setZoom(zoomLevel + 10)}>+</button><input type="range" min="0" max="100" value={zoomLevel} aria-label="Graph zoom level" onChange={(event) => setZoom(event.target.value)} /><button type="button" aria-label="Zoom out" onClick={() => setZoom(zoomLevel - 10)}>−</button></div>}
           <div className="network-stage-bottom">Drag to rotate · Scroll to zoom · Select a node to explore</div>
         </div>
         <div className="network-note">Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</div>

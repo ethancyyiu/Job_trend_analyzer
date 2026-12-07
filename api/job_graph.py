@@ -146,13 +146,12 @@ def _lexical_vectors(jobs):
              for token, count in counts.items()} for counts in documents]
 
 
-def _sparse_cosine(a, b):
-    if not a or not b:
+def _sparse_cosine(a, b, norm_a, norm_b):
+    if not norm_a or not norm_b:
         return 0.0
     shared = a.keys() & b.keys()
     dot = sum(a[key] * b[key] for key in shared)
-    norm = math.sqrt(sum(value * value for value in a.values()) * sum(value * value for value in b.values()))
-    return dot / norm if norm else 0.0
+    return dot / (norm_a * norm_b)
 
 
 def _embedding_vectors(jobs):
@@ -213,6 +212,7 @@ def _overlap(a, b):
 def _build_graph(jobs):
     vectors, mode = _embedding_vectors(jobs)
     lexical = _lexical_vectors(jobs) if mode != "semantic" else None
+    lexical_norms = [math.sqrt(sum(value * value for value in vector.values())) for vector in lexical] if lexical else None
     skills = [(normalized_skills(job["skills"]) | skills_from_text("\n".join(job["requirements"]))) - {"c"} for job in jobs]
     titles = [_title_tokens(job["title"]) for job in jobs]
     labels = [{normalize_skill(label): label for label in job["skills"] + list(skills_from_text("\n".join(job["requirements"])))
@@ -222,7 +222,7 @@ def _build_graph(jobs):
         for j in range(i + 1, len(jobs)):
             right = jobs[j]
             description = (_cosine(vectors.get(left["id"]), vectors.get(right["id"])) if mode == "semantic"
-                           else _sparse_cosine(lexical[i], lexical[j]))
+                           else _sparse_cosine(lexical[i], lexical[j], lexical_norms[i], lexical_norms[j]))
             shared = skills[i] & skills[j]
             skill = _overlap(skills[i], skills[j]) * min(1.0, len(shared) / 2)
             title = _overlap(titles[i], titles[j])

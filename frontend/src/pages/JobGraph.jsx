@@ -184,7 +184,6 @@ export default function JobGraph() {
   }), [nodes, deferredSearch, category, company, location, skill])
   const visibleIds = useMemo(() => new Set(visibleNodes.map((node) => node.id)), [visibleNodes])
   const visibleLinks = useMemo(() => links.filter((link) => visibleIds.has(link.source) && visibleIds.has(link.target)), [links, visibleIds])
-  const connectedCount = useMemo(() => new Set(visibleLinks.flatMap((link) => [link.source, link.target])).size, [visibleLinks])
   const selected = nodes.find((node) => node.id === selectedId)
   const neighbours = useMemo(() => new Set(links.flatMap((link) => link.source === selectedId ? [link.target] : link.target === selectedId ? [link.source] : [])), [links, selectedId])
   const selectedLinks = useMemo(() => links.filter((link) => link.source === selectedId || link.target === selectedId).sort((a, b) => b.score - a.score), [links, selectedId])
@@ -318,7 +317,7 @@ export default function JobGraph() {
     <div className="network-body">
       <div className="network-primary">
         <div className="network-stage" ref={stageRef}>
-          <div className="network-stage-top"><span className="network-live-dot" /> <span>{visibleNodes.length} roles · {visibleLinks.length} links · {visibleNodes.length ? Math.round(100 * connectedCount / visibleNodes.length) : 0}% connected</span><div><button type="button" onClick={resetView} disabled={!graphReady || !visibleNodes.length}>Reset camera</button><button type="button" onClick={toggleFullscreen} disabled={!graphReady || !document.fullscreenEnabled}>{fullScreen ? 'Exit fullscreen' : 'Fullscreen'}</button></div></div>
+          <div className="network-stage-top"><span className="network-live-dot" /> <span>{visibleNodes.length} roles · {visibleLinks.length} links</span><div><button type="button" onClick={resetView} disabled={!graphReady || !visibleNodes.length}>Reset camera</button><button type="button" onClick={toggleFullscreen} disabled={!graphReady || !document.fullscreenEnabled}>{fullScreen ? 'Exit fullscreen' : 'Fullscreen'}</button></div></div>
           {(loading && !data || data && webgl && !graphError && nodes.length > 0 && !graphReady) && <div className="network-state" role="status">Building your job network…</div>}
           {error && !data && <div className="network-state network-state-error"><p>{error}</p><button onClick={() => { setLoading(true); setRetry((value) => value + 1) }}>Retry</button></div>}
           {!loading && data && !nodes.length && <div className="network-state">No recent postings are available yet.</div>}

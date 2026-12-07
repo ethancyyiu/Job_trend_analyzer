@@ -105,12 +105,12 @@ const aimAt = (graph, node, reducedMotion) => {
   graph.cameraPosition({ x: node.x + 220 * dx / length, y: node.y + 220 * dy / length, z: node.z + 220 * dz / length }, node, reducedMotion ? 0 : 650)
 }
 const fitAll = (graph) => {
-  graph.zoomToFit(0, 85)
+  graph.zoomToFit(0, 55)
   const camera = graph.cameraPosition()
   const target = graph.controls().target
   const dx = camera.x - target.x, dy = camera.y - target.y, dz = camera.z - target.z
-  graph.cameraPosition({ x: target.x + dx * 1.6, y: target.y + dy * 1.6, z: target.z + dz * 1.6 }, target, 0)
-  return Math.hypot(dx, dy, dz) * 1.6
+  graph.cameraPosition({ x: target.x + dx * 1.08, y: target.y + dy * 1.08, z: target.z + dz * 1.08 }, target, 0)
+  return Math.hypot(dx, dy, dz) * 1.08
 }
 
 export default function JobGraph() {
@@ -197,6 +197,7 @@ export default function JobGraph() {
     let graph
     let observer
     let syncZoom
+    let fitFrame
     let cancelled = false
     graphModuleRef.current.then(({ default: ForceGraph3D }) => {
       if (cancelled) return
@@ -234,9 +235,12 @@ export default function JobGraph() {
           .onEngineStop(() => {
             if (fitted) return
             fitted = true
-            baseDistanceRef.current = fitAll(graph)
-            setZoomLevel(50)
-            setGraphReady(true)
+            fitFrame = window.requestAnimationFrame(() => {
+              if (cancelled) return
+              baseDistanceRef.current = fitAll(graph)
+              setZoomLevel(50)
+              setGraphReady(true)
+            })
           })
         graph.d3Force('charge').strength(-105)
         graph.d3Force('link').distance((link) => 170 - link.score * 145)
@@ -255,6 +259,7 @@ export default function JobGraph() {
     }).catch((loadError) => { console.warn('Job graph library could not load', loadError); setGraphError(true) })
     return () => {
       cancelled = true
+      if (fitFrame) window.cancelAnimationFrame(fitFrame)
       observer?.disconnect()
       if (graph && syncZoom) graph.controls().removeEventListener('change', syncZoom)
       graph?.pauseAnimation()

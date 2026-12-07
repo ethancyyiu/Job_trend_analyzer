@@ -196,12 +196,16 @@ if __name__ == "__main__":
     scrape("data engineer intern", "canada", 1, 7)
     scrape("machine learning engineer intern", "canada", 1, 8)
     scrape("AI intern", "canada", 1, 9)
+    #scrape("software developer co-op", "canada", 1, 4)
+    # scrape("frontend developer intern", "canada", 1, 5)
+    # scrape("backend developer intern", "canada", 1, 6)
+    # scrape("full stack developer intern", "canada", 1, 7)
 
     run()
     category_extractor()
     generate_and_save_forecast()
     record_successful_scrape()
-    # Refresh the separate job graph cache after a successful scrape.
+    # Warm persistent embeddings after a successful scrape, outside the user request.
     try:
         from fastapi import Response
         from api.job_graph import get_job_graph

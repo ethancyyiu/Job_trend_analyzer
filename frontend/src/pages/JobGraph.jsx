@@ -14,6 +14,67 @@ const COLORS = {
 }
 const categoryName = (category) => category && category !== 'others' ? category : 'Other roles'
 const colorFor = (category) => COLORS[category] || COLORS.others
+const COMMON_WORDS = new Set('about and are can for from have including into our role team that the their them this with will work you your'.split(' '))
+const tokens = (value) => new Set((String(value || '').toLowerCase().match(/[a-z][a-z0-9+#]{2,}/g) || []).filter((word) => !COMMON_WORDS.has(word)))
+const overlap = (left, right) => {
+  if (!left.size || !right.size) return 0
+  let shared = 0
+  for (const word of left) if (right.has(word)) shared++
+  return shared / (left.size + right.size - shared)
+}
+const completeSparseGraph = (payload) => {
+  const { nodes, links } = payload
+  if (nodes.length < 2) return payload
+  const index = new Map(nodes.map((node, i) => [String(node.id), i]))
+  const degrees = nodes.map(() => 0)
+  const used = new Set()
+  for (const link of links) {
+    const i = index.get(String(link.source)), j = index.get(String(link.target))
+    if (i == null || j == null) continue
+    degrees[i]++
+    degrees[j]++
+    used.add(`${Math.min(i, j)}:${Math.max(i, j)}`)
+  }
+  const minimum = Math.min(2, nodes.length - 1)
+  if (degrees.every((degree) => degree >= minimum)) return payload
+  const features = nodes.map((node) => ({
+    title: tokens(node.title),
+    summary: tokens(node.role_summary || node.responsibilities),
+    skills: new Map((node.skills || []).filter((skill) => typeof skill === 'string' && skill.trim()).map((skill) => [skill.trim().toLowerCase(), skill.trim()])),
+  }))
+  const pairs = []
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    if (used.has(`${i}:${j}`)) continue
+    const left = features[i], right = features[j]
+    const sharedSkills = [...left.skills.keys()].filter((skill) => right.skills.has(skill))
+    const description = overlap(left.summary, right.summary)
+    const skill = sharedSkills.length ? sharedSkills.length / (left.skills.size + right.skills.size - sharedSkills.length) : 0
+    const title = overlap(left.title, right.title)
+    pairs.push({ i, j, description, skill, title, sharedSkills: sharedSkills.map((key) => left.skills.get(key)), score: .5 * description + .3 * skill + .2 * title })
+  }
+  pairs.sort((a, b) => b.score - a.score || Number(nodes[b.i].category === nodes[b.j].category) - Number(nodes[a.i].category === nodes[a.j].category))
+  const added = []
+  for (let needed = 1; needed <= minimum; needed++) {
+    let remaining = degrees.filter((degree) => degree < needed).length
+    for (const capped of [true, false]) {
+      for (const pair of pairs) {
+        if (!remaining) break
+        const { i, j } = pair
+        const key = `${i}:${j}`
+        if (used.has(key) || (degrees[i] >= needed && degrees[j] >= needed) || (capped && (degrees[i] >= 5 || degrees[j] >= 5))) continue
+        remaining -= Number(degrees[i] === needed - 1) + Number(degrees[j] === needed - 1)
+        degrees[i]++
+        degrees[j]++
+        used.add(key)
+        added.push({ source: nodes[i].id, target: nodes[j].id, score: Number(pair.score.toFixed(3)),
+          description_similarity: pair.description, skill_overlap: pair.skill, title_similarity: pair.title,
+          shared_skills: pair.sharedSkills, bridge: true })
+      }
+      if (!remaining) break
+    }
+  }
+  return { ...payload, links: [...links, ...added], localLinks: added.length }
+}
 const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
 const supportsWebGL = () => {
   try {
@@ -79,7 +140,7 @@ export default function JobGraph() {
       graphModuleRef.current.catch(() => {})
     }
     axios.get(`${API_BASE}/job-graph`, { params: { limit, v: 8 }, signal: controller.signal })
-      .then((response) => { setData(response.data); setError(''); setSelectedId(null); setComparison([]) })
+      .then((response) => { setData(completeSparseGraph(response.data)); setError(''); setSelectedId(null); setComparison([]) })
       .catch((requestError) => { if (requestError.code !== 'ERR_CANCELED') setError('The job network could not be loaded. Please try again.') })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
@@ -255,10 +316,10 @@ export default function JobGraph() {
           {data && nodes.length > 0 && !visibleNodes.length && <div className="network-state">No roles match these filters. Try another search.</div>}
           {data && visibleNodes.length > 0 && (!webgl || graphError) && <div className="network-state network-fallback"><strong>3D view unavailable in this browser</strong><p>Explore the same jobs and connections in the role list beside the graph.</p></div>}
           {data && webgl && !graphError && nodes.length > 0 && <div className={`network-canvas${graphReady ? ' ready' : ''}`} ref={canvasRef} aria-label="Interactive 3D job similarity graph" />}
-          {data && webgl && !graphError && graphReady && nodes.length > 0 && <div className="network-zoom" aria-label="Graph zoom controls"><button type="button" aria-label="Zoom in" onClick={() => setZoom(zoomLevel + 10)}>+</button><input type="range" min="0" max="100" value={zoomLevel} aria-label="Graph zoom level" onChange={(event) => setZoom(event.target.value)} /><button type="button" aria-label="Zoom out" onClick={() => setZoom(zoomLevel - 10)}>−</button></div>}
+          {data && webgl && !graphError && graphReady && nodes.length > 0 && <div className="network-zoom" aria-label="Graph zoom controls"><button type="button" aria-label="Zoom in" onClick={() => setZoom(zoomLevel + 10)}>+</button><span className="network-zoom-track"><input type="range" min="0" max="100" value={zoomLevel} aria-label="Graph zoom level" onChange={(event) => setZoom(event.target.value)} /></span><button type="button" aria-label="Zoom out" onClick={() => setZoom(zoomLevel - 10)}>−</button></div>}
           <div className="network-stage-bottom">Drag to rotate · Scroll to zoom · Select a node to explore</div>
         </div>
-        <div className="network-note">Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</div>
+        <div className="network-note">Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.localLinks ? 'Some thin links use local text overlap because the API returned a sparse graph.' : data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</div>
         <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Darker, thicker lines indicate stronger similarity. Thin, pale lines show the closest available matches added for roles with few links. Filters can hide links and lower the visible percentage.</p></section>
         <section className="network-results"><div className="network-section-title"><h2>Visible roles</h2><span>{visibleNodes.length} results</span></div><div className="network-role-list">{visibleNodes.slice(0, showAllResults ? undefined : 12).map((node) => <button type="button" key={node.id} className={selectedId === node.id ? 'active' : ''} onClick={() => focusNode(node.id)}><i style={{ background: colorFor(node.category) }} /><span><strong>{node.title}</strong><small>{node.company || 'Company not listed'} · {node.location || 'Location not listed'}</small></span><span aria-hidden="true">↗</span></button>)}</div>{visibleNodes.length > 12 && <button className="network-show-all" onClick={() => setShowAllResults((value) => !value)}>{showAllResults ? 'Show fewer roles' : `Show all ${visibleNodes.length} roles`}</button>}</section>
       </div>

@@ -53,6 +53,7 @@ export default function JobGraph() {
   const [fullScreen, setFullScreen] = useState(false)
   const [webgl] = useState(supportsWebGL)
   const [graphError, setGraphError] = useState(false)
+  const [graphReady, setGraphReady] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(50)
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const canvasRef = useRef(null)
@@ -138,28 +139,29 @@ export default function JobGraph() {
           .nodeId('id').nodeLabel((node) => `${escapeHtml(node.title)}<br>${escapeHtml(node.company || 'Company not listed')}`)
           .nodeColor((node) => {
             const { selectedId: current, neighbours: nearby } = highlightRef.current
-            return current && node.id !== current && !nearby.has(node.id) ? '#a9bbc9' : node.id === current ? '#172f48' : colorFor(node.category)
+            return current && node.id !== current && !nearby.has(node.id) ? '#c9b5a4' : node.id === current ? '#503a2d' : colorFor(node.category)
           })
           .nodeRelSize(limit === 200 ? 4.5 : 5.5).nodeVal((node) => node.id === highlightRef.current.selectedId ? 8 : 5)
           .nodeOpacity(.96).nodeResolution(6)
           .linkColor((link) => {
             const { selectedId: current } = highlightRef.current
-            return current && link.source.id !== current && link.target.id !== current ? '#bacbd7' : link.score >= .72 ? '#4c7894' : '#91aabd'
+            return current && link.source.id !== current && link.target.id !== current ? '#dbc9b8' : link.score >= .72 ? '#9f7052' : '#c4a78e'
           })
           .linkWidth((link) => link.score >= .72 ? 1.8 : .8).linkOpacity(.75)
           .onNodeClick((node) => {
             setSelectedId(node.id)
             aimAt(graph, node, reducedMotion)
           })
-          .warmupTicks(reducedMotion ? 30 : 20).cooldownTicks(reducedMotion ? 0 : 55).cooldownTime(2200)
+          .warmupTicks(45).cooldownTicks(0)
           .onEngineStop(() => {
-            if (fitted || highlightRef.current.selectedId) return
+            if (fitted) return
             fitted = true
-            graph.zoomToFit(0, 65)
+            if (!highlightRef.current.selectedId) graph.zoomToFit(0, 65)
             const camera = graph.cameraPosition()
             const target = graph.controls().target
             baseDistanceRef.current = Math.hypot(camera.x - target.x, camera.y - target.y, camera.z - target.z)
             setZoomLevel(50)
+            setGraphReady(true)
           })
         graph.d3Force('charge').strength(-105)
         graph.d3Force('link').distance((link) => 170 - link.score * 145)
@@ -233,7 +235,7 @@ export default function JobGraph() {
   return <main className="network-page">
     <header className="network-heading"><div><h1>Job Network</h1><p>Explore how recent roles connect through responsibilities, skills, and titles.</p></div><div className="network-count"><strong>{nodes.length}</strong><span>recent roles</span></div></header>
     <section className="network-controls" aria-label="Job network controls">
-      <div className="network-size" aria-label="Number of recent postings">{[60, 75, 90, 200].map((value) => <button key={value} type="button" aria-pressed={limit === value} onClick={() => { if (value !== limit) { setData(null); setLoading(true); setLimit(value) } }}>{value} jobs</button>)}</div>
+      <div className="network-size" aria-label="Number of recent postings">{[60, 75, 90, 200].map((value) => <button key={value} type="button" aria-pressed={limit === value} onClick={() => { if (value !== limit) { setData(null); setLoading(true); setGraphReady(false); setLimit(value) } }}>{value} jobs</button>)}</div>
       <input aria-label="Search jobs" placeholder="Search roles, companies, locations, skills…" value={search} onChange={(event) => setSearch(event.target.value)} />
       <select aria-label="Filter by category" value={category} onChange={(event) => setCategory(event.target.value)}><option value="">All categories</option>{options.categories.map((value) => <option value={value} key={value}>{categoryName(value)}</option>)}</select>
       <select aria-label="Filter by company" value={company} onChange={(event) => setCompany(event.target.value)}><option value="">All companies</option>{options.companies.map((value) => <option key={value}>{value}</option>)}</select>
@@ -243,18 +245,18 @@ export default function JobGraph() {
     <div className="network-body">
       <div className="network-primary">
         <div className="network-stage" ref={stageRef}>
-          <div className="network-stage-top"><span className="network-live-dot" /> <span>{visibleNodes.length} visible roles · {visibleLinks.length} connections</span><div><button type="button" onClick={resetView} disabled={!webgl || graphError || !visibleNodes.length}>Reset camera</button><button type="button" onClick={toggleFullscreen} disabled={!webgl || graphError || !document.fullscreenEnabled}>{fullScreen ? 'Exit fullscreen' : 'Fullscreen'}</button></div></div>
-          {loading && !data && <div className="network-state" role="status">Building your job network…</div>}
+          <div className="network-stage-top"><span className="network-live-dot" /> <span>{visibleNodes.length} visible roles · {visibleLinks.length} connections</span><div><button type="button" onClick={resetView} disabled={!graphReady || !visibleNodes.length}>Reset camera</button><button type="button" onClick={toggleFullscreen} disabled={!graphReady || !document.fullscreenEnabled}>{fullScreen ? 'Exit fullscreen' : 'Fullscreen'}</button></div></div>
+          {(loading && !data || data && webgl && !graphError && nodes.length > 0 && !graphReady) && <div className="network-state" role="status">Building your job network…</div>}
           {error && !data && <div className="network-state network-state-error"><p>{error}</p><button onClick={() => { setLoading(true); setRetry((value) => value + 1) }}>Retry</button></div>}
           {!loading && data && !nodes.length && <div className="network-state">No recent postings are available yet.</div>}
           {data && nodes.length > 0 && !visibleNodes.length && <div className="network-state">No roles match these filters. Try another search.</div>}
           {data && visibleNodes.length > 0 && (!webgl || graphError) && <div className="network-state network-fallback"><strong>3D view unavailable in this browser</strong><p>Explore the same jobs and connections in the role list beside the graph.</p></div>}
-          {data && webgl && !graphError && nodes.length > 0 && <div className="network-canvas" ref={canvasRef} aria-label="Interactive 3D job similarity graph" />}
-          {data && webgl && !graphError && nodes.length > 0 && <div className="network-zoom" aria-label="Graph zoom controls"><button type="button" aria-label="Zoom in" onClick={() => setZoom(zoomLevel + 10)}>+</button><input type="range" min="0" max="100" value={zoomLevel} aria-label="Graph zoom level" onChange={(event) => setZoom(event.target.value)} /><button type="button" aria-label="Zoom out" onClick={() => setZoom(zoomLevel - 10)}>−</button></div>}
+          {data && webgl && !graphError && nodes.length > 0 && <div className={`network-canvas${graphReady ? ' ready' : ''}`} ref={canvasRef} aria-label="Interactive 3D job similarity graph" />}
+          {data && webgl && !graphError && graphReady && nodes.length > 0 && <div className="network-zoom" aria-label="Graph zoom controls"><button type="button" aria-label="Zoom in" onClick={() => setZoom(zoomLevel + 10)}>+</button><input type="range" min="0" max="100" value={zoomLevel} aria-label="Graph zoom level" onChange={(event) => setZoom(event.target.value)} /><button type="button" aria-label="Zoom out" onClick={() => setZoom(zoomLevel - 10)}>−</button></div>}
           <div className="network-stage-bottom">Drag to rotate · Scroll to zoom · Select a node to explore</div>
         </div>
         <div className="network-note">Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</div>
-        <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Brighter, thicker lines indicate stronger similarity. Only supported similarities above the threshold are connected.</p></section>
+        <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Darker, thicker lines indicate stronger similarity. Only supported similarities above the threshold are connected.</p></section>
         <section className="network-results"><div className="network-section-title"><h2>Visible roles</h2><span>{visibleNodes.length} results</span></div><div className="network-role-list">{visibleNodes.slice(0, showAllResults ? undefined : 12).map((node) => <button type="button" key={node.id} className={selectedId === node.id ? 'active' : ''} onClick={() => focusNode(node.id)}><i style={{ background: colorFor(node.category) }} /><span><strong>{node.title}</strong><small>{node.company || 'Company not listed'} · {node.location || 'Location not listed'}</small></span><span aria-hidden="true">↗</span></button>)}</div>{visibleNodes.length > 12 && <button className="network-show-all" onClick={() => setShowAllResults((value) => !value)}>{showAllResults ? 'Show fewer roles' : `Show all ${visibleNodes.length} roles`}</button>}</section>
       </div>
       <aside className="network-panel" aria-label="Selected job information">

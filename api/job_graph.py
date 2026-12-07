@@ -10,6 +10,7 @@ import logging
 import math
 import os
 import re
+from time import monotonic
 
 from fastapi import APIRouter, Query, Response
 
@@ -252,21 +253,26 @@ def _build_graph(jobs):
             "threshold": MIN_SCORE if mode == "semantic" else FALLBACK_MIN_SCORE}
 
 
+@lru_cache(maxsize=16)
+def _cached_graph(limit, remote_enabled, _cache_window):
+    _ensure_cache_tables()
+    jobs = _load_jobs(limit)
+    signature = sha256((VERSION + str(remote_enabled) + json.dumps(jobs, sort_keys=True, default=str)).encode()).hexdigest()
+    cached = query("SELECT payload, updated_at > NOW() - INTERVAL '5 minutes' FROM job_similarity_graph_cache WHERE signature = %s", (signature,))
+    if cached and (cached[0][0].get("mode") == "semantic" or cached[0][1]):
+        return cached[0][0]
+    payload = _build_graph(jobs)
+    query("INSERT INTO job_similarity_graph_cache (signature, payload) VALUES (%s, %s::jsonb) ON CONFLICT (signature) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()",
+          (signature, json.dumps(payload)))
+    return payload
+
+
 @router.get("/job-graph")
 def get_job_graph(response: Response, limit: int = Query(200, ge=60, le=200)):
     if limit not in (60, 75, 90, 200):
         from fastapi import HTTPException
         raise HTTPException(status_code=422, detail="Choose 60, 75, 90, or 200 jobs")
-    _ensure_cache_tables()
-    jobs = _load_jobs(limit)
     remote_enabled = os.getenv("JOB_GRAPH_REMOTE_EMBEDDINGS", "").casefold() in ("1", "true", "yes")
-    signature = sha256((VERSION + str(remote_enabled) + json.dumps(jobs, sort_keys=True, default=str)).encode()).hexdigest()
-    cached = query("SELECT payload, updated_at > NOW() - INTERVAL '5 minutes' FROM job_similarity_graph_cache WHERE signature = %s", (signature,))
-    if cached and (cached[0][0].get("mode") == "semantic" or cached[0][1]):
-        response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=60"
-        return cached[0][0]
-    payload = _build_graph(jobs)
-    query("INSERT INTO job_similarity_graph_cache (signature, payload) VALUES (%s, %s::jsonb) ON CONFLICT (signature) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()",
-          (signature, json.dumps(payload)))
+    payload = _cached_graph(limit, remote_enabled, int(monotonic() // 300))
     response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=60"
     return payload

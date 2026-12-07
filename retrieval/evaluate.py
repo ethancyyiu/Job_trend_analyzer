@@ -13,7 +13,7 @@ from time import perf_counter
 from api.job_catalog import JobRecord
 from api.job_retrieval import score_candidate_job
 from api.resume import JobPreferences
-from retrieval.index import filter_jobs, hybrid_search, keyword_search, search
+from retrieval.index import filter_jobs, fuse_results, keyword_search, search
 from retrieval.model import LocalEmbedder, MODELS
 from retrieval.source import read_balanced_sample, read_snapshot
 from retrieval.store import SQLiteEmbeddingStore
@@ -93,17 +93,17 @@ def main() -> None:
             baseline_ids = baseline(query, [records_by_id[job.job_id] for job in candidates])
             baseline_ms = (perf_counter() - start) * 1000
             start = perf_counter()
-            keyword_ids = [hit.job.job_id for hit in
-                           keyword_search(query["text"], jobs, store, limit=5, **filters)]
+            keyword = keyword_search(query["text"], jobs, store, limit=100, **filters)
+            keyword_ids = [hit.job.job_id for hit in keyword[:5]]
             keyword_ms = (perf_counter() - start) * 1000
             start = perf_counter()
-            semantic_ids = [hit.job.job_id for hit in
-                            search(query["text"], jobs, store, embedder, limit=5, **filters)]
+            semantic = search(query["text"], jobs, store, embedder, limit=100, **filters)
+            semantic_ids = [hit.job.job_id for hit in semantic[:5]]
             semantic_ms = (perf_counter() - start) * 1000
             start = perf_counter()
             hybrid_ids = [hit.job.job_id for hit in
-                          hybrid_search(query["text"], jobs, store, embedder, limit=5, **filters)]
-            hybrid_ms = (perf_counter() - start) * 1000
+                          fuse_results(keyword, semantic, limit=5)]
+            hybrid_ms = keyword_ms + semantic_ms + (perf_counter() - start) * 1000
             judgments = {int(key): (3 if value is True else 0 if value is False else int(value))
                          for key, value in query.get("judgments", {}).items()}
             if any(grade not in (0, 1, 2, 3) for grade in judgments.values()):

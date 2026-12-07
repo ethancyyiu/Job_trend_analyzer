@@ -106,6 +106,12 @@ def hybrid_search(query: str, jobs: list[JobDocument], store: SQLiteEmbeddingSto
     depth = max(100, limit)
     keyword = keyword_search(query, jobs, store, limit=depth, **filters)
     semantic = search(query, jobs, store, embedder, limit=depth, **filters)
+    return fuse_results(keyword, semantic, limit=limit)
+
+
+def fuse_results(keyword: list[SearchHit], semantic: list[SearchHit],
+                 *, limit: int) -> list[SearchHit]:
+    """Reciprocal rank fusion over already ranked candidate lists."""
     combined: dict[int, SearchHit] = {}
     scores: dict[int, float] = {}
     for ranked in (keyword, semantic):

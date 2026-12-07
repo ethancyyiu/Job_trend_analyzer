@@ -27,10 +27,10 @@
 .network-stage-bottom { position: absolute; z-index: 2; right: 16px; bottom: 14px; color: #886a50; font: 10px 'JetBrains Mono', monospace; pointer-events: none; }
 .network-canvas { position: absolute; inset: 0; visibility: hidden; }
 .network-canvas.ready { visibility: visible; }
-.network-zoom { position: absolute; z-index: 2; top: 50%; right: 14px; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 6px; border: 1px solid #e1c4a8; border-radius: 18px; background: #fffffff0; box-shadow: 0 8px 28px #8d5d3120; }
-.network-zoom button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff0df; color: #684b35; cursor: pointer; font-size: 19px; line-height: 1; }
-.network-zoom button:hover { background: #ffe1bf; }
-.network-zoom input { width: 24px; height: 122px; margin: 0; writing-mode: vertical-lr; direction: rtl; accent-color: #c77839; cursor: pointer; }
+.network-zoom { position: absolute; z-index: 2; top: 50%; right: 14px; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 6px; border: 1px solid #bd641d; border-radius: 18px; background: #e98732; box-shadow: 0 8px 28px #8d5d3140; }
+.network-zoom button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff4e7; color: #87420d; cursor: pointer; font-size: 19px; line-height: 1; }
+.network-zoom button:hover { background: #fff; }
+.network-zoom input { width: 24px; height: 122px; margin: 0; writing-mode: vertical-lr; direction: rtl; accent-color: #87420d; cursor: pointer; }
 .network-zoom input:focus-visible { outline: 2px solid #d97706; outline-offset: 3px; }
 .network-state { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 24px; color: #684b35; text-align: center; font-size: 13px; pointer-events: none; }
 .network-state button { pointer-events: auto; }

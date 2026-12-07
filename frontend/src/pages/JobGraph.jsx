@@ -145,9 +145,9 @@ export default function JobGraph() {
           .nodeOpacity(.96).nodeResolution(6)
           .linkColor((link) => {
             const { selectedId: current } = highlightRef.current
-            return current && link.source.id !== current && link.target.id !== current ? '#dbc9b8' : link.score >= .72 ? '#9f7052' : '#c4a78e'
+            return current && link.source.id !== current && link.target.id !== current ? '#dbc9b8' : link.score >= data.threshold + .2 ? '#9f7052' : '#c4a78e'
           })
-          .linkWidth((link) => link.score >= .72 ? 1.8 : .8).linkOpacity(.75)
+          .linkWidth((link) => .65 + 2.8 * Math.max(0, (link.score - data.threshold) / (1 - data.threshold))).linkOpacity(.75)
           .onNodeClick((node) => {
             setSelectedId(node.id)
             aimAt(graph, node, reducedMotion)

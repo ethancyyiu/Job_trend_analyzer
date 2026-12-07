@@ -21,9 +21,9 @@ from api.job_retrieval import normalize_skill, normalized_skills, skills_from_te
 router = APIRouter()
 logger = logging.getLogger(__name__)
 MODEL = "gemini-embedding-001"
-VERSION = "job-graph-v5"
-MIN_SCORE = 0.50
-FALLBACK_MIN_SCORE = 0.22
+VERSION = "job-graph-v6"
+MIN_SCORE = 0.40
+FALLBACK_MIN_SCORE = 0.17
 MAX_NEIGHBOURS = 5
 
 _BOILERPLATE = re.compile(
@@ -228,24 +228,28 @@ def _build_graph(jobs):
             skill = _overlap(skills[i], skills[j]) * min(1.0, len(shared) / 2)
             title = _overlap(titles[i], titles[j])
             score = .5 * description + .3 * skill + .2 * title
-            # Corroborate a high description score with a role or technical signal.
+            # Allow a title, skill, or exceptionally close description to support a link.
             threshold = MIN_SCORE if mode == "semantic" else FALLBACK_MIN_SCORE
-            if score < threshold or not (title >= .2 or len(shared) >= 2):
+            if score < threshold or not (title >= .15 or shared or description >= .8):
                 continue
-            if mode != "semantic" and description < .2 and title < .5:
+            if mode != "semantic" and description < .15 and title < .4:
                 continue
             candidates.append((score, i, j, description, skill, title, sorted(labels[i].get(s) or labels[j].get(s) or s for s in shared)))
     candidates.sort(key=lambda item: (-item[0], jobs[item[1]]["id"], jobs[item[2]]["id"]))
     degrees = [0] * len(jobs)
     links = []
-    for score, i, j, description, skill, title, shared in candidates:
-        if degrees[i] >= MAX_NEIGHBOURS or degrees[j] >= MAX_NEIGHBOURS:
-            continue
-        degrees[i] += 1
-        degrees[j] += 1
-        links.append({"source": jobs[i]["id"], "target": jobs[j]["id"], "score": round(score, 3),
-                      "description_similarity": round(description, 3), "skill_overlap": round(skill, 3),
-                      "title_similarity": round(title, 3), "shared_skills": shared[:12]})
+    linked = set()
+    for connect_isolated in (True, False):
+        for score, i, j, description, skill, title, shared in candidates:
+            if ((i, j) in linked or degrees[i] >= MAX_NEIGHBOURS or degrees[j] >= MAX_NEIGHBOURS
+                    or (connect_isolated and degrees[i] and degrees[j])):
+                continue
+            degrees[i] += 1
+            degrees[j] += 1
+            linked.add((i, j))
+            links.append({"source": jobs[i]["id"], "target": jobs[j]["id"], "score": round(score, 3),
+                          "description_similarity": round(description, 3), "skill_overlap": round(skill, 3),
+                          "title_similarity": round(title, 3), "shared_skills": shared[:12]})
     nodes = [{**{key: value for key, value in job.items() if key not in ("description", "similarity_text")},
               "role_summary": job["similarity_text"][:700]} for job in jobs]
     return {"nodes": nodes, "links": links, "mode": mode,

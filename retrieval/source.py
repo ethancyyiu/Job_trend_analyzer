@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import os
 import logging
+import json
 from collections.abc import Iterator
+from pathlib import Path
 
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -95,3 +97,27 @@ def read_balanced_sample(*, per_category: int = 60, canada_only: bool = True,
             return [prepare_job(row) for row in cursor.fetchall()]
     finally:
         connection.close()
+
+
+def read_snapshot(path: Path, *, batch_size: int = 500) -> Iterator[list[JobDocument]]:
+    """Read an immutable, source-preserving export without querying PostgreSQL."""
+    manifest = json.loads(path.with_suffix(path.suffix + ".manifest.json").read_text(encoding="utf-8"))
+    count = 0
+    with path.open(encoding="utf-8") as source:
+        batch = []
+        for line in source:
+            row = json.loads(line)
+            if (row["record_version"] != manifest["record_version"] or
+                    row["preprocess_version"] != manifest["preprocess_version"]):
+                raise ValueError("Snapshot record version differs from its manifest")
+            for key in ("requirements", "nice_to_haves", "skills", "normalized_skills"):
+                row[key] = tuple(row[key])
+            batch.append(JobDocument(**row))
+            count += 1
+            if len(batch) >= batch_size:
+                yield batch
+                batch = []
+        if batch:
+            yield batch
+    if count != manifest["records"]:
+        raise ValueError(f"Snapshot has {count} records; manifest declares {manifest['records']}")

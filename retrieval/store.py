@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import sqlite3
+import re
 
 import numpy as np
 
@@ -25,6 +26,12 @@ class SQLiteEmbeddingStore:
                 vector BLOB NOT NULL,
                 embedded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (job_id, model_id, preprocess_version)
+            )
+        """)
+        self.connection.execute("""
+            CREATE VIRTUAL TABLE IF NOT EXISTS job_texts USING fts5(
+                content_hash UNINDEXED, preprocess_version UNINDEXED,
+                title, search_text
             )
         """)
         self.connection.commit()
@@ -53,6 +60,60 @@ class SQLiteEmbeddingStore:
                     content_hash=excluded.content_hash, dimensions=excluded.dimensions,
                     vector=excluded.vector, embedded_at=CURRENT_TIMESTAMP
             """, rows)
+
+    def upsert_texts(self, jobs: list[JobDocument]) -> int:
+        """Refresh only changed FTS rows, keyed by the stable source ID."""
+        if not jobs:
+            return 0
+        placeholders = ",".join("?" for _ in jobs)
+        previous = {row[0]: row[1:] for row in self.connection.execute(
+            f"SELECT rowid, content_hash, preprocess_version FROM job_texts WHERE rowid IN ({placeholders})",
+            [job.job_id for job in jobs],
+        )}
+        changed = [job for job in jobs if previous.get(job.job_id) !=
+                   (job.content_hash, job.preprocess_version)]
+        with self.connection:
+            self.connection.executemany("DELETE FROM job_texts WHERE rowid=?",
+                                        [(job.job_id,) for job in changed])
+            self.connection.executemany("""
+                INSERT INTO job_texts(rowid, content_hash, preprocess_version, title, search_text)
+                VALUES (?, ?, ?, ?, ?)
+            """, [(job.job_id, job.content_hash, job.preprocess_version,
+                     job.title, job.search_text) for job in changed])
+        return len(changed)
+
+    def keyword_ranks(self, query: str, eligible: dict[int, tuple[str, str]],
+                      limit: int) -> list[tuple[int, float]]:
+        """FTS5 BM25 ranks; quote terms so user text cannot become FTS syntax."""
+        terms = list(dict.fromkeys(re.findall(r"\w+", query.casefold())))
+        if not terms or not eligible:
+            return []
+        expression = " OR ".join('"' + term + '"' for term in terms)
+        rows = self.connection.execute("""
+            SELECT rowid, content_hash, preprocess_version,
+                   bm25(job_texts, 0, 0, 3, 1) AS rank
+            FROM job_texts WHERE job_texts MATCH ? ORDER BY rank, rowid
+        """, (expression,))
+        matches = []
+        for job_id, content_hash, version, rank in rows:
+            if eligible.get(job_id) == (content_hash, version):
+                matches.append((job_id, -float(rank)))
+                if len(matches) >= limit:
+                    break
+        return matches
+
+    def keyword_coverage(self, jobs: list[JobDocument]) -> int:
+        covered = 0
+        for offset in range(0, len(jobs), 500):
+            part = jobs[offset:offset + 500]
+            placeholders = ",".join("?" for _ in part)
+            hashes = {row[0]: row[1:] for row in self.connection.execute(
+                f"SELECT rowid, content_hash, preprocess_version FROM job_texts WHERE rowid IN ({placeholders})",
+                [job.job_id for job in part],
+            )}
+            covered += sum(hashes.get(job.job_id) == (job.content_hash, job.preprocess_version)
+                           for job in part)
+        return covered
 
     def vectors_for(self, jobs: list[JobDocument], model_id: str) -> tuple[list[JobDocument], np.ndarray]:
         if not jobs:

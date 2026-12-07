@@ -51,6 +51,25 @@ Run from the repository root with the existing `.env` `DATABASE_URL`:
 .\.venv\Scripts\python.exe -m unittest discover -s retrieval\tests -v
 ```
 
+For a reproducible full-corpus experiment, export the current read-only source
+once, then build and evaluate against that frozen JSONL snapshot. The export,
+SQLite index, and review output are ignored by Git. The November 2026 sample
+fixture remains separate from the broader, unjudged v2 query set.
+
+```powershell
+.\.venv\Scripts\python.exe -m retrieval.export --output .retrieval-cache\jobs-2026-12-07.jsonl --max-id 231941
+.\.venv\Scripts\python.exe -m retrieval.cli build --snapshot .retrieval-cache\jobs-2026-12-07.jsonl --cache .retrieval-cache\full-corpus.sqlite3
+.\.venv\Scripts\python.exe -m retrieval.cli search --snapshot .retrieval-cache\jobs-2026-12-07.jsonl --cache .retrieval-cache\full-corpus.sqlite3 --mode hybrid --query "Python SQL data pipelines"
+.\.venv\Scripts\python.exe -m retrieval.evaluate --queries retrieval\eval_queries_v2.json --snapshot .retrieval-cache\jobs-2026-12-07.jsonl --cache .retrieval-cache\full-corpus.sqlite3 --review --output .retrieval-cache\hybrid-review-v2.json
+```
+
+`build` streams the snapshot and commits each changed embedding batch. It also
+keeps an FTS5 BM25 keyword index in the same SQLite file. Repeat the command
+after a fresh export to encode only changed postings. `search --mode` accepts
+`keyword`, `semantic`, or `hybrid`; hybrid uses reciprocal rank fusion of the
+top 100 keyword and semantic hits, with metadata filters applied to both.
+Exact cosine search is still local and CPU-bound; this is not a production API.
+
 For full local backfill, run `retrieval.cli build` without sample flags in a
 background worker. Repeating it embeds only missing or changed content. Search
 supports category, company, location, skill and posting-date filters. A search
@@ -117,13 +136,16 @@ production latency or Render memory fit.
 
 ## Next phase
 
-1. Review the additive pgvector migration and a CPU background worker budget.
-   After approval, backfill pinned-model vectors incrementally and validate
-   exact SQL cosine results against the local cache.
-2. Build PostgreSQL full-text or BM25-style keyword retrieval on prepared job
-   text, then compare keyword, semantic and reciprocal-rank fusion on the same
-   deduplicated, manually judged test set.
-3. Expand judgments across English/French, seniority, regions, older postings
-   and hard negative pairs. Audit extraction errors and source URL coverage.
-4. Only after the hybrid baseline is measured, trial a cross-encoder reranker
-   over a small candidate set and measure latency, memory and relevance gain.
+1. Review the pooled v2 candidates and add independent relevance judgments
+   (`0` irrelevant, `1` marginal, `2` relevant, `3` highly relevant) to the
+   query fixture. New hybrid and keyword results remain unjudged until reviewed;
+   the script never treats missing labels as irrelevant or reports them as wins.
+   Group duplicate postings before creating frozen development and held-out sets.
+2. Compare keyword, pretrained semantic, and hybrid rankings on the same judged
+   snapshot, including French, region, seniority, and hard-negative cases.
+   Record p50/p95 latency and coverage on the full corpus.
+3. Review the additive pgvector migration and CPU worker budget before any
+   production database writes or API integration. Validate exact SQL cosine
+   results against this local cache.
+4. Trial a bounded cross-encoder reranker only if the judged hybrid baseline
+   leaves a measurable quality gap worth the extra latency and memory.

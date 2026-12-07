@@ -1,0 +1,24 @@
+{
+  "pool": "full",
+  "max_id": 231941,
+  "queries": [
+    {"id": "backend_python", "text": "junior backend software engineer building Python REST APIs and PostgreSQL services", "target_title": "Backend Software Engineer", "skills": ["python", "postgresql"]},
+    {"id": "frontend_react", "text": "frontend developer building accessible React and TypeScript interfaces", "target_title": "Frontend Developer", "skills": ["react", "typescript"]},
+    {"id": "data_engineering", "text": "data engineer designing ETL pipelines with Python SQL and Airflow", "target_title": "Data Engineer", "skills": ["python", "sql", "airflow"]},
+    {"id": "bi_dashboards", "text": "data analyst creating Power BI dashboards and SQL reports", "target_title": "Data Analyst", "skills": ["sql", "power bi"]},
+    {"id": "ml_deployment", "text": "machine learning engineer deploying PyTorch models and monitoring inference", "target_title": "Machine Learning Engineer", "skills": ["pytorch", "machine learning"]},
+    {"id": "llm_agents", "text": "AI engineer developing LLM agents with tool use and retrieval augmented generation", "target_title": "AI Engineer", "skills": ["python", "machine learning"]},
+    {"id": "computer_vision", "text": "computer vision engineer training image segmentation and object detection models", "target_title": "Computer Vision Engineer", "skills": ["computer vision", "pytorch"]},
+    {"id": "cloud_infrastructure", "text": "software engineer managing Kubernetes cloud infrastructure and CI CD", "target_title": "Software Engineer", "skills": ["kubernetes", "aws"]},
+    {"id": "analytics_engineer", "text": "analytics engineer transforming warehouse data with dbt SQL and Snowflake", "target_title": "Analytics Engineer", "skills": ["sql", "snowflake"]},
+    {"id": "security", "text": "security engineer investigating vulnerabilities and securing cloud applications", "target_title": "Security Engineer", "skills": ["aws", "python"]},
+    {"id": "toronto_analyst", "text": "entry level data analyst using SQL and Excel", "target_title": "Data Analyst", "skills": ["sql", "excel"], "filters": {"location": "Toronto"}},
+    {"id": "vancouver_backend", "text": "backend software developer building APIs", "target_title": "Backend Software Engineer", "skills": ["python", "api"], "filters": {"location": "Vancouver"}},
+    {"id": "recent_ml", "text": "machine learning engineer working on production models", "target_title": "Machine Learning Engineer", "skills": ["machine learning"], "filters": {"posted_after": "2026-11-01"}},
+    {"id": "hard_negative_backend_analytics", "text": "Python SQL backend developer building application APIs rather than reporting dashboards", "target_title": "Backend Software Engineer", "skills": ["python", "sql"]},
+    {"id": "hard_negative_data_ml", "text": "data engineer building reliable batch pipelines rather than training prediction models", "target_title": "Data Engineer", "skills": ["python", "sql"]},
+    {"id": "ambiguous_platform", "text": "platform engineer working with data and cloud services", "target_title": "Platform Engineer", "skills": ["aws"]},
+    {"id": "french_analyste", "text": "analyste de données avec SQL et tableaux de bord", "target_title": "Data Analyst", "skills": ["sql"]},
+    {"id": "unanswerable_quantum", "text": "quantum chip fabrication internship using superconducting qubits", "target_title": "Quantum Hardware Engineer", "skills": []}
+  ]
+}

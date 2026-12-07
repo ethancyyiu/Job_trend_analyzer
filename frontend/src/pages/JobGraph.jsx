@@ -34,6 +34,14 @@ const aimAt = (graph, node, reducedMotion) => {
   const length = Math.hypot(dx, dy, dz) || 1
   graph.cameraPosition({ x: node.x + 220 * dx / length, y: node.y + 220 * dy / length, z: node.z + 220 * dz / length }, node, reducedMotion ? 0 : 650)
 }
+const fitAll = (graph) => {
+  graph.zoomToFit(0, 85)
+  const camera = graph.cameraPosition()
+  const target = graph.controls().target
+  const dx = camera.x - target.x, dy = camera.y - target.y, dz = camera.z - target.z
+  graph.cameraPosition({ x: target.x + dx * 1.6, y: target.y + dy * 1.6, z: target.z + dz * 1.6 }, target, 0)
+  return Math.hypot(dx, dy, dz) * 1.6
+}
 
 export default function JobGraph() {
   const [limit, setLimit] = useState(60)
@@ -139,13 +147,13 @@ export default function JobGraph() {
           .nodeId('id').nodeLabel((node) => `${escapeHtml(node.title)}<br>${escapeHtml(node.company || 'Company not listed')}`)
           .nodeColor((node) => {
             const { selectedId: current, neighbours: nearby } = highlightRef.current
-            return current && node.id !== current && !nearby.has(node.id) ? '#c9b5a4' : node.id === current ? '#503a2d' : colorFor(node.category)
+            return current && node.id !== current && !nearby.has(node.id) ? '#cebf91' : node.id === current ? '#514326' : colorFor(node.category)
           })
           .nodeRelSize(limit === 200 ? 4.5 : 5.5).nodeVal((node) => node.id === highlightRef.current.selectedId ? 8 : 5)
           .nodeOpacity(.96).nodeResolution(6)
           .linkColor((link) => {
             const { selectedId: current } = highlightRef.current
-            return current && link.source.id !== current && link.target.id !== current ? '#dbc9b8' : link.score >= data.threshold + .2 ? '#9f7052' : '#c4a78e'
+            return current && link.source.id !== current && link.target.id !== current ? '#e1d3aa' : link.score >= data.threshold + .2 ? '#a47935' : '#c8ab71'
           })
           .linkWidth((link) => .65 + 2.8 * Math.max(0, (link.score - data.threshold) / (1 - data.threshold))).linkOpacity(.75)
           .onNodeClick((node) => {
@@ -156,10 +164,7 @@ export default function JobGraph() {
           .onEngineStop(() => {
             if (fitted) return
             fitted = true
-            if (!highlightRef.current.selectedId) graph.zoomToFit(0, 65)
-            const camera = graph.cameraPosition()
-            const target = graph.controls().target
-            baseDistanceRef.current = Math.hypot(camera.x - target.x, camera.y - target.y, camera.z - target.z)
+            baseDistanceRef.current = fitAll(graph)
             setZoomLevel(50)
             setGraphReady(true)
           })
@@ -218,10 +223,7 @@ export default function JobGraph() {
     setSelectedId(null)
     const graph = graphRef.current
     if (!graph) return
-    graph.zoomToFit(0, 65)
-    const camera = graph.cameraPosition()
-    const target = graph.controls().target
-    baseDistanceRef.current = Math.hypot(camera.x - target.x, camera.y - target.y, camera.z - target.z)
+    baseDistanceRef.current = fitAll(graph)
     setZoomLevel(50)
   }
   const toggleFullscreen = async () => {

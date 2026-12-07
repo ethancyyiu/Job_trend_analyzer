@@ -21,7 +21,7 @@ from api.job_retrieval import normalize_skill, normalized_skills, skills_from_te
 router = APIRouter()
 logger = logging.getLogger(__name__)
 MODEL = "gemini-embedding-001"
-VERSION = "job-graph-v8"
+VERSION = "job-graph-v9"
 MIN_SCORE = 0.40
 FALLBACK_MIN_SCORE = 0.17
 MAX_NEIGHBOURS = 5
@@ -258,19 +258,19 @@ def _build_graph(jobs):
             continue
         add_link(pair)
 
-    pairs.sort(key=lambda item: (-item[0], jobs[item[1]]["category"] != jobs[item[2]]["category"], jobs[item[1]]["id"], jobs[item[2]]["id"]))
-    for minimum in (1, 2):
-        if len(jobs) <= minimum:
-            break
-        remaining = sum(degree < minimum for degree in degrees)
+    target = math.ceil(.7 * len(jobs))
+    connected = sum(bool(degree) for degree in degrees)
+    if connected < target:
+        pairs.sort(key=lambda item: (-item[0], jobs[item[1]]["category"] != jobs[item[2]]["category"], jobs[item[1]]["id"], jobs[item[2]]["id"]))
         for pair in pairs:
-            if not remaining:
+            if connected >= target:
                 break
-            _, i, j, *_ = pair
-            if ((i, j) in linked or degrees[i] >= MAX_NEIGHBOURS or degrees[j] >= MAX_NEIGHBOURS
-                    or (degrees[i] >= minimum and degrees[j] >= minimum)):
+            score, i, j, description, _, title, shared = pair
+            if (score < .05 or not (shared or title >= .2 or description >= (.55 if mode == "semantic" else .22))
+                    or (i, j) in linked or degrees[i] >= MAX_NEIGHBOURS or degrees[j] >= MAX_NEIGHBOURS
+                    or (degrees[i] and degrees[j])):
                 continue
-            remaining -= (degrees[i] == minimum - 1) + (degrees[j] == minimum - 1)
+            connected += (degrees[i] == 0) + (degrees[j] == 0)
             add_link(pair, bridge=(i, j) not in candidate_ids)
 
     for pair in candidates:

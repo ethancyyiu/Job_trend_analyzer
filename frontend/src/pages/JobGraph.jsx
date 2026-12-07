@@ -22,21 +22,34 @@ const overlap = (left, right) => {
   for (const word of left) if (right.has(word)) shared++
   return shared / (left.size + right.size - shared)
 }
-const completeSparseGraph = (payload) => {
+const balanceSparseGraph = (payload) => {
   const { nodes, links } = payload
   if (nodes.length < 2) return payload
   const index = new Map(nodes.map((node, i) => [String(node.id), i]))
   const degrees = nodes.map(() => 0)
   const used = new Set()
-  for (const link of links) {
+  const keptLinks = links.filter((link) => !link.bridge)
+  const register = (link) => {
     const i = index.get(String(link.source)), j = index.get(String(link.target))
-    if (i == null || j == null) continue
+    if (i == null || j == null) return
     degrees[i]++
     degrees[j]++
     used.add(`${Math.min(i, j)}:${Math.max(i, j)}`)
   }
-  const minimum = Math.min(2, nodes.length - 1)
-  if (degrees.every((degree) => degree >= minimum)) return payload
+  keptLinks.forEach(register)
+  const target = Math.ceil(.7 * nodes.length)
+  let connected = degrees.filter(Boolean).length
+  for (const link of links.filter((item) => item.bridge).sort((a, b) => b.score - a.score)) {
+    if (connected >= target) break
+    const i = index.get(String(link.source)), j = index.get(String(link.target))
+    if (i == null || j == null || degrees[i] >= 5 || degrees[j] >= 5 || (degrees[i] && degrees[j])
+        || link.score < .05 || !(link.shared_skills?.length || link.title_similarity >= .2
+          || link.description_similarity >= (payload.mode === 'semantic' ? .55 : .22))) continue
+    connected += Number(degrees[i] === 0) + Number(degrees[j] === 0)
+    register(link)
+    keptLinks.push(link)
+  }
+  if (connected >= target) return { ...payload, links: keptLinks }
   const features = nodes.map((node) => ({
     title: tokens(node.title),
     summary: tokens(node.role_summary || node.responsibilities),
@@ -50,30 +63,26 @@ const completeSparseGraph = (payload) => {
     const description = overlap(left.summary, right.summary)
     const skill = sharedSkills.length ? sharedSkills.length / (left.skills.size + right.skills.size - sharedSkills.length) : 0
     const title = overlap(left.title, right.title)
-    pairs.push({ i, j, description, skill, title, sharedSkills: sharedSkills.map((key) => left.skills.get(key)), score: .5 * description + .3 * skill + .2 * title })
+    const score = .5 * description + .3 * skill + .2 * title
+    if (score >= .03 && (sharedSkills.length || title >= .2 || description >= .12))
+      pairs.push({ i, j, description, skill, title, sharedSkills: sharedSkills.map((key) => left.skills.get(key)), score })
   }
   pairs.sort((a, b) => b.score - a.score || Number(nodes[b.i].category === nodes[b.j].category) - Number(nodes[a.i].category === nodes[a.j].category))
   const added = []
-  for (let needed = 1; needed <= minimum; needed++) {
-    let remaining = degrees.filter((degree) => degree < needed).length
-    for (const capped of [true, false]) {
-      for (const pair of pairs) {
-        if (!remaining) break
-        const { i, j } = pair
-        const key = `${i}:${j}`
-        if (used.has(key) || (degrees[i] >= needed && degrees[j] >= needed) || (capped && (degrees[i] >= 5 || degrees[j] >= 5))) continue
-        remaining -= Number(degrees[i] === needed - 1) + Number(degrees[j] === needed - 1)
-        degrees[i]++
-        degrees[j]++
-        used.add(key)
-        added.push({ source: nodes[i].id, target: nodes[j].id, score: Number(pair.score.toFixed(3)),
-          description_similarity: pair.description, skill_overlap: pair.skill, title_similarity: pair.title,
-          shared_skills: pair.sharedSkills, bridge: true })
-      }
-      if (!remaining) break
-    }
+  for (const pair of pairs) {
+    if (connected >= target) break
+    const { i, j } = pair
+    const key = `${i}:${j}`
+    if (used.has(key) || degrees[i] >= 5 || degrees[j] >= 5 || (degrees[i] && degrees[j])) continue
+    connected += Number(degrees[i] === 0) + Number(degrees[j] === 0)
+    degrees[i]++
+    degrees[j]++
+    used.add(key)
+    added.push({ source: nodes[i].id, target: nodes[j].id, score: Number(pair.score.toFixed(3)),
+      description_similarity: pair.description, skill_overlap: pair.skill, title_similarity: pair.title,
+      shared_skills: pair.sharedSkills, bridge: true })
   }
-  return { ...payload, links: [...links, ...added], localLinks: added.length }
+  return { ...payload, links: [...keptLinks, ...added], localLinks: added.length }
 }
 const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
 const supportsWebGL = () => {
@@ -139,8 +148,8 @@ export default function JobGraph() {
       graphModuleRef.current = import('3d-force-graph')
       graphModuleRef.current.catch(() => {})
     }
-    axios.get(`${API_BASE}/job-graph`, { params: { limit, v: 8 }, signal: controller.signal })
-      .then((response) => { setData(completeSparseGraph(response.data)); setError(''); setSelectedId(null); setComparison([]) })
+    axios.get(`${API_BASE}/job-graph`, { params: { limit, v: 9 }, signal: controller.signal })
+      .then((response) => { setData(balanceSparseGraph(response.data)); setError(''); setSelectedId(null); setComparison([]) })
       .catch((requestError) => { if (requestError.code !== 'ERR_CANCELED') setError('The job network could not be loaded. Please try again.') })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
@@ -320,7 +329,7 @@ export default function JobGraph() {
           <div className="network-stage-bottom">Drag to rotate · Scroll to zoom · Select a node to explore</div>
         </div>
         <div className="network-note">Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.localLinks ? 'Some thin links use local text overlap because the API returned a sparse graph.' : data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</div>
-        <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Darker, thicker lines indicate stronger similarity. Thin, pale lines show the closest available matches added for roles with few links. Filters can hide links and lower the visible percentage.</p></section>
+        <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Darker, thicker lines indicate stronger similarity. Thin, pale lines show weaker supported matches for isolated roles. Roles without a useful match stay unconnected; filters can hide links.</p></section>
         <section className="network-results"><div className="network-section-title"><h2>Visible roles</h2><span>{visibleNodes.length} results</span></div><div className="network-role-list">{visibleNodes.slice(0, showAllResults ? undefined : 12).map((node) => <button type="button" key={node.id} className={selectedId === node.id ? 'active' : ''} onClick={() => focusNode(node.id)}><i style={{ background: colorFor(node.category) }} /><span><strong>{node.title}</strong><small>{node.company || 'Company not listed'} · {node.location || 'Location not listed'}</small></span><span aria-hidden="true">↗</span></button>)}</div>{visibleNodes.length > 12 && <button className="network-show-all" onClick={() => setShowAllResults((value) => !value)}>{showAllResults ? 'Show fewer roles' : `Show all ${visibleNodes.length} roles`}</button>}</section>
       </div>
       <aside className="network-panel" aria-label="Selected job information">

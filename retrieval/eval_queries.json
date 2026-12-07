@@ -1,0 +1,11 @@
+{
+  "max_id": 225648,
+  "per_category": 30,
+  "queries": [
+    {"id": "etl", "text": "entry level data engineer building ETL pipelines in Python and SQL", "target_title": "Data Engineer", "skills": ["python", "sql"], "judgments": {"211416": true, "213352": true, "199903": true, "211282": true, "224271": false, "211032": true, "174695": true, "174878": false}},
+    {"id": "backend", "text": "junior backend software engineer developing APIs and services", "target_title": "Backend Software Engineer", "skills": ["python", "api"], "judgments": {"217469": true, "219721": true, "217281": false, "222538": false, "211416": false, "219777": true, "217492": true, "222544": true, "217368": false}},
+    {"id": "agents", "text": "AI engineer building LLM agents and automation applications", "target_title": "AI Engineer", "skills": ["machine learning", "python"], "judgments": {"205100": false, "212801": false, "216555": true, "216572": true, "222544": false, "212246": true, "208862": true, "216316": true}},
+    {"id": "bi", "text": "data analyst creating dashboards with SQL and Power BI", "target_title": "Data Analyst", "skills": ["sql", "power bi"], "judgments": {"223285": true, "151051": false, "223556": true, "220721": true, "223255": false, "223240": true, "208033": false, "199096": true}},
+    {"id": "vision", "text": "computer vision engineer developing image inspection models", "target_title": "Computer Vision Engineer", "skills": ["computer vision", "python"], "judgments": {"209192": true, "216572": false, "211416": false, "216555": false, "217469": false, "217883": true, "105468": false, "209899": true, "211284": true}}
+  ]
+}

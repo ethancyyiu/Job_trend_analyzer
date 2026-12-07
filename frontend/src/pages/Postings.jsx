@@ -31,7 +31,10 @@ export function Postings({ cachedData }) {
   const [data, setData] = useState(null);
   const [hasLoadedMore, setHasLoadedMore] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [selectedPosting, setSelectedPosting] = useState(null);
+  const [selectedPosting, setSelectedPosting] = useState(() => {
+    const id = Number(new URLSearchParams(window.location.search).get('posting'));
+    return Number.isSafeInteger(id) && id > 0 ? { id } : null;
+  });
   const [loadError, setLoadError] = useState(null);
 
   useEffect(() => {
@@ -76,7 +79,10 @@ export function Postings({ cachedData }) {
       {postings.map((posting, index) => <tr key={posting.id} className={`jobs-posting-row${isPostedToday(posting.date_posted) ? " jobs-posting-row-today" : ""}`} style={{ animationDelay: `${Math.min(index, 14) * 25}ms` }} onClick={() => setSelectedPosting(posting)}><td data-label="Role">{posting.title}</td><td data-label="Company">{posting.company || "-"}</td><td data-label="Location">{posting.location || "-"}</td><td data-label="Posted">{posting.date_posted || "Recent"}</td><td data-label=""><button onClick={(event) => { event.stopPropagation(); setSelectedPosting(posting); }}>View role</button></td></tr>)}
     </tbody></table></div>
     {activeData?.has_more && <button className="jobs-load-more" onClick={loadMore} disabled={loading}>{loading ? "Loading..." : "Load more roles"}</button>}
-    {selectedPosting && <PostingDetailsModal posting={selectedPosting} onClose={() => setSelectedPosting(null)} />}
+    {selectedPosting && <PostingDetailsModal posting={selectedPosting} onClose={() => {
+      setSelectedPosting(null);
+      if (new URLSearchParams(window.location.search).has('posting')) window.history.replaceState({}, '', '/jobs');
+    }} />}
   </main>;
 }
 

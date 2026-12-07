@@ -3,6 +3,7 @@ export default function Nav({ page, setPage }) {
     { key: "Overview", label: "Overview" },
     { key: "ResumeAnalyzer", label: "Career Advisor" },
     { key: "Postings", label: "Job Postings" },
+    { key: "JobGraph", label: "Job Network" },
     { key: "SkillsView", label: "Skills" },
     { key: "Salary", label: "Salaries" },
     { key: "DailyTrends", label: "Trends" },

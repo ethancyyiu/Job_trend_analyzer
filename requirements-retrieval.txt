@@ -1,0 +1,4 @@
+# Optional offline indexing worker; not part of the Render API build.
+numpy==1.26.4
+scipy==1.15.3
+sentence-transformers==5.1.2

@@ -8,6 +8,7 @@ import axios from 'axios'
 import {Analytics} from "@vercel/analytics/react"
 import {ResumeAnalyzer} from "./pages/Resume.jsx"
 import Overview from "./pages/Overview.jsx"
+import JobGraph from "./pages/JobGraph.jsx"
 import './styles/mobile.css'
 
 
@@ -19,6 +20,7 @@ const routeToPage = {
   '/salary': 'Salary',
   '/trends': 'DailyTrends',
   '/advisor': 'ResumeAnalyzer',
+  '/network': 'JobGraph',
 }
 const pageToRoute = Object.fromEntries(Object.entries(routeToPage).map(([route, page]) => [page, route]))
 
@@ -89,6 +91,7 @@ export default function App() {
   else if (page === "SkillsView") showing_page = <SkillsView cachedData={cache['/skills']} />
   else if (page === "Salary") showing_page = <Salary cachedData={cache['/salary']} />
   else if (page === "ResumeAnalyzer") showing_page = <ResumeAnalyzer />
+  else if (page === "JobGraph") showing_page = <JobGraph />
   else showing_page = <Postings cachedData={cache['/postings']} />
 
   return (

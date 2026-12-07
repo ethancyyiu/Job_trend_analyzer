@@ -68,6 +68,13 @@ Building this has taught me way more than any course so far.
 - Charts for posting volume, role categories, forecasts, skills, and salaries
 - A searchable, paginated recent-postings view with clickable job cards and full details
 - A Career Advisor built from active market data and saved candidate preferences
+- A 3D Job Network for up to 200 recent distinct postings, with role filters, nearest-neighbour explanations, and a two-job comparison
+
+### Job Network similarity
+
+The `/job-graph` API uses the existing posting catalog, extracted role sections, and normalized technical skills. It removes common hiring boilerplate, embeds role text with Gemini `gemini-embedding-001`, then combines description cosine similarity (50%), skill overlap (30%), and title overlap (20%). A link needs a supporting role or skill signal and must clear the score threshold; each job has at most five links. Company, location, and salary are shown for browsing but do not affect similarity. The 3D force layout is an approximate view of these scores.
+
+Embeddings are stored by posting ID and cleaned-content hash in `job_similarity_embeddings`. Complete graph results are stored by input signature in `job_similarity_graph_cache`. The scraper warms the 200-job graph after a successful run. When Gemini embedding access is unavailable, the endpoint serves a more conservative local text comparison and labels that mode in the UI. To allow new job descriptions to be sent to Gemini for semantic embeddings, set `JOB_GRAPH_REMOTE_EMBEDDINGS=1` and `GEMINI_API_KEY_PRIMARY` (or `GEMINI_API_KEY`). Previously cached embeddings remain usable without this opt-in.
 
 ### End-to-End Pipeline
 
@@ -156,6 +163,7 @@ npm run dev
 - `GET /skills` — top skills and skill concentration
 - `GET /postings` — filtered, paginated postings; supports `days`, `all_time`, `page`, `limit`, `search`, and `location`
 - `GET /postings/{posting_id}` — complete details for one posting
+- `GET /job-graph?limit=200` — cached recent-job similarity network (`limit` can be 60, 75, 90, or 200)
 - `GET /salary` — salary coverage, medians, and category salary data
 - `GET /metadata` — latest successful scrape time
 - `GET /resume_skills` — distinct market skills for the preference picker

@@ -205,3 +205,10 @@ if __name__ == "__main__":
     category_extractor()
     generate_and_save_forecast()
     record_successful_scrape()
+    # Warm persistent embeddings after a successful scrape, outside the user request.
+    try:
+        from fastapi import Response
+        from api.job_graph import get_job_graph
+        get_job_graph(Response(), 200)
+    except Exception:
+        log.exception("Job network prewarm failed; the API can rebuild it on demand")

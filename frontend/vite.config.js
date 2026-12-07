@@ -14,6 +14,7 @@ export default defineConfig({
       '/resume_upload': 'http://localhost:8000',
       '/resume_skills': 'http://localhost:8000',
       '/resume_documents': 'http://localhost:8000',
+      '/job-graph': 'http://localhost:8000',
     }
   }
 })

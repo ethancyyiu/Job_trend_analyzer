@@ -11,7 +11,9 @@ function formatLastScrapedAt(value) {
 }
 
 export default function TopBar({ page, lastScrapedAt, onMenuClick, sidebarOpen }) {
-  const name = page === "SkillsView"
+  const name = page === "JobGraph"
+    ? "Job Network"
+    : page === "SkillsView"
     ? "Skills"
     : page === "Overview"
       ? "Overview"

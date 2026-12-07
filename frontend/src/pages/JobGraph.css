@@ -15,26 +15,30 @@
 .network-size button[aria-pressed='true'] { color: #fff; border-color: #111; background: #111; }
 .network-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 318px); gap: 16px; align-items: start; }
 .network-primary { min-width: 0; }
-.network-stage { position: relative; height: clamp(430px, 52vw, 620px); overflow: hidden; border: 1px solid #e9c981; border-radius: 8px; background: radial-gradient(ellipse at 42% 38%, #fffbea 0%, #fff0c2 55%, #ffe3a5 100%); }
-.network-stage::before { position: absolute; inset: 0; content: ''; pointer-events: none; opacity: .45; background-image: radial-gradient(#d7b96f 1px, transparent 1px); background-size: 30px 30px; mask-image: linear-gradient(to bottom, transparent 12%, #000 75%); }
+.network-stage { position: relative; height: clamp(430px, 52vw, 620px); overflow: hidden; border: 1px solid #e2e5e9; border-radius: 8px; background: radial-gradient(ellipse at 42% 38%, #fff 0%, #fafbfc 58%, #f1f3f5 100%); }
+.network-stage::before { position: absolute; inset: 0; content: ''; pointer-events: none; opacity: .35; background-image: radial-gradient(#c8cfd6 1px, transparent 1px); background-size: 30px 30px; mask-image: linear-gradient(to bottom, transparent 12%, #000 75%); }
 .network-stage:fullscreen { width: 100vw; height: 100vh; border: 0; border-radius: 0; }
-.network-stage-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 7px; padding: 14px 16px; color: #66522d; background: linear-gradient(#fff8deec, #fff8de00); font: 11px 'JetBrains Mono', monospace; pointer-events: none; }
+.network-stage-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 7px; padding: 14px 16px; color: #53616e; background: linear-gradient(#fffffff0, #ffffff00); font: 11px 'JetBrains Mono', monospace; pointer-events: none; }
 .network-stage-top > div { display: flex; gap: 7px; margin-left: auto; pointer-events: auto; }
-.network-stage-top button { padding: 7px 9px; color: #66522d; border: 1px solid #dfc88e; border-radius: 6px; background: #ffffffc9; cursor: pointer; font: 11px Inter, sans-serif; }
+.network-stage-top button { padding: 7px 9px; color: #53616e; border: 1px solid #dce1e6; border-radius: 6px; background: #ffffffd9; cursor: pointer; font: 11px Inter, sans-serif; }
 .network-stage-top button:hover:not(:disabled) { background: #fff; }
 .network-stage-top button:disabled { opacity: .45; cursor: default; }
 .network-live-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #67d6bc; box-shadow: 0 0 10px #67d6bc; }
-.network-stage-bottom { position: absolute; z-index: 2; right: 16px; bottom: 14px; color: #836b3c; font: 10px 'JetBrains Mono', monospace; pointer-events: none; }
+.network-stage-bottom { position: absolute; z-index: 2; right: 16px; bottom: 14px; color: #7b8791; font: 10px 'JetBrains Mono', monospace; pointer-events: none; }
 .network-canvas { position: absolute; inset: 0; visibility: hidden; }
 .network-canvas.ready { visibility: visible; }
-.network-zoom { position: absolute; z-index: 2; top: 50%; right: 14px; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 6px; border: 1px solid #c78b20; border-radius: 18px; background: #efb443; box-shadow: 0 8px 28px #8a692c40; }
-.network-zoom button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff8e7; color: #755019; cursor: pointer; font-size: 19px; line-height: 1; }
-.network-zoom button:hover { background: #fff; }
-.network-zoom input { width: 24px; height: 122px; margin: 0; writing-mode: vertical-lr; direction: rtl; accent-color: #755019; cursor: pointer; }
+.network-zoom { position: absolute; z-index: 2; top: 50%; right: 14px; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 6px; border: 1px solid #e0e4e8; border-radius: 18px; background: #fff; box-shadow: 0 8px 28px #34495e20; }
+.network-zoom button { width: 28px; height: 28px; padding: 0; border: 1px solid #eceff1; border-radius: 50%; background: #fff; color: #e69a65; cursor: pointer; font-size: 19px; line-height: 1; }
+.network-zoom button:hover { background: #fff3eb; }
+.network-zoom input { width: 24px; height: 122px; margin: 0; writing-mode: vertical-lr; direction: rtl; appearance: none; background: transparent; accent-color: #f3aa77; cursor: pointer; }
+.network-zoom input::-webkit-slider-runnable-track { width: 6px; border-radius: 999px; background: #e9ecef; }
+.network-zoom input::-webkit-slider-thumb { width: 18px; height: 18px; border: 2px solid #fff; border-radius: 50%; appearance: none; background: #f3aa77; box-shadow: 0 1px 4px #34495e38; }
+.network-zoom input::-moz-range-track { width: 6px; border-radius: 999px; background: #e9ecef; }
+.network-zoom input::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid #fff; border-radius: 50%; background: #f3aa77; box-shadow: 0 1px 4px #34495e38; }
 .network-zoom input:focus-visible { outline: 2px solid #d97706; outline-offset: 3px; }
-.network-state { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 24px; color: #66522d; text-align: center; font-size: 13px; pointer-events: none; }
+.network-state { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 24px; color: #53616e; text-align: center; font-size: 13px; pointer-events: none; }
 .network-state button { pointer-events: auto; }
-.network-state p { max-width: 300px; margin: 0; color: #836b3c; }
+.network-state p { max-width: 300px; margin: 0; color: #7b8791; }
 .network-state button { padding: 8px 14px; border: 1px solid #d97706; border-radius: 6px; background: #d97706; color: #fff; cursor: pointer; }
 .network-note { margin: 9px 2px 0; color: #7a7d87; font-size: 11px; line-height: 1.5; }
 .network-legend, .network-results, .network-comparison { border: 1px solid #e4e4e7; border-radius: 8px; background: #fff; }

@@ -78,7 +78,7 @@ export default function JobGraph() {
       graphModuleRef.current = import('3d-force-graph')
       graphModuleRef.current.catch(() => {})
     }
-    axios.get(`${API_BASE}/job-graph`, { params: { limit, v: 7 }, signal: controller.signal })
+    axios.get(`${API_BASE}/job-graph`, { params: { limit, v: 8 }, signal: controller.signal })
       .then((response) => { setData(response.data); setError(''); setSelectedId(null); setComparison([]) })
       .catch((requestError) => { if (requestError.code !== 'ERR_CANCELED') setError('The job network could not be loaded. Please try again.') })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
@@ -259,7 +259,7 @@ export default function JobGraph() {
           <div className="network-stage-bottom">Drag to rotate · Scroll to zoom · Select a node to explore</div>
         </div>
         <div className="network-note">Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</div>
-        <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Darker, thicker lines indicate stronger similarity. Thin, pale lines show the closest available match for roles that would otherwise be isolated. Filters can hide links and lower the visible percentage.</p></section>
+        <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Darker, thicker lines indicate stronger similarity. Thin, pale lines show the closest available matches added for roles with few links. Filters can hide links and lower the visible percentage.</p></section>
         <section className="network-results"><div className="network-section-title"><h2>Visible roles</h2><span>{visibleNodes.length} results</span></div><div className="network-role-list">{visibleNodes.slice(0, showAllResults ? undefined : 12).map((node) => <button type="button" key={node.id} className={selectedId === node.id ? 'active' : ''} onClick={() => focusNode(node.id)}><i style={{ background: colorFor(node.category) }} /><span><strong>{node.title}</strong><small>{node.company || 'Company not listed'} · {node.location || 'Location not listed'}</small></span><span aria-hidden="true">↗</span></button>)}</div>{visibleNodes.length > 12 && <button className="network-show-all" onClick={() => setShowAllResults((value) => !value)}>{showAllResults ? 'Show fewer roles' : `Show all ${visibleNodes.length} roles`}</button>}</section>
       </div>
       <aside className="network-panel" aria-label="Selected job information">

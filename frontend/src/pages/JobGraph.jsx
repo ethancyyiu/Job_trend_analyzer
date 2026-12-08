@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import axios from 'axios'
+import { loadJobGraph } from '../jobGraphData.js'
 import './JobGraph.css'
 
-const API_BASE = import.meta.env.VITE_API_URL || ''
 const EMPTY = []
 const COLORS = {
   'software engineer': '#087eaa',
@@ -144,16 +143,16 @@ export default function JobGraph() {
   const highlightRef = useRef({ selectedId: null, neighbours: new Set() })
 
   useEffect(() => {
-    const controller = new AbortController()
+    let active = true
     if (webgl && !graphModuleRef.current) {
       graphModuleRef.current = import('3d-force-graph')
       graphModuleRef.current.catch(() => {})
     }
-    axios.get(`${API_BASE}/job-graph`, { params: { limit, v: 9 }, signal: controller.signal })
-      .then((response) => { setData(balanceSparseGraph(response.data)); setError(''); setSelectedId(null); setComparison([]) })
-      .catch((requestError) => { if (requestError.code !== 'ERR_CANCELED') setError('The job network could not be loaded. Please try again.') })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
-    return () => controller.abort()
+    loadJobGraph(limit, retry > 0)
+      .then((payload) => { if (active) { setData(balanceSparseGraph(payload)); setError(''); setSelectedId(null); setComparison([]) } })
+      .catch(() => { if (active) setError('The job network could not be loaded. Please try again.') })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
   }, [limit, retry, webgl])
 
   useEffect(() => {
@@ -332,7 +331,7 @@ export default function JobGraph() {
     <div className="network-body">
       <div className="network-primary">
         <div className="network-stage" ref={stageRef}>
-          <div className="network-stage-top"><span className="network-live-dot" /> <span>{visibleNodes.length} roles · {visibleLinks.length} links</span><div><button type="button" onClick={resetView} disabled={!graphReady || !visibleNodes.length}>Reset camera</button><button type="button" onClick={toggleFullscreen} disabled={!graphReady || !document.fullscreenEnabled}>{fullScreen ? 'Exit fullscreen' : 'Fullscreen'}</button></div></div>
+          <div className="network-stage-top"><span>{visibleNodes.length} roles · {visibleLinks.length} links</span><div><button type="button" onClick={resetView} disabled={!graphReady || !visibleNodes.length}>Reset camera</button><button type="button" onClick={toggleFullscreen} disabled={!graphReady || !document.fullscreenEnabled}>{fullScreen ? 'Exit fullscreen' : 'Fullscreen'}</button></div></div>
           {(loading && !data || data && webgl && !graphError && nodes.length > 0 && !graphReady) && <div className="network-state" role="status">Building your job network…</div>}
           {error && !data && <div className="network-state network-state-error"><p>{error}</p><button onClick={() => { setLoading(true); setRetry((value) => value + 1) }}>Retry</button></div>}
           {!loading && data && !nodes.length && <div className="network-state">No recent postings are available yet.</div>}

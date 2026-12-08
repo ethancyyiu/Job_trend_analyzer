@@ -9,6 +9,7 @@ import {Analytics} from "@vercel/analytics/react"
 import {ResumeAnalyzer} from "./pages/Resume.jsx"
 import Overview from "./pages/Overview.jsx"
 import JobGraph from "./pages/JobGraph.jsx"
+import { loadJobGraph } from './jobGraphData.js'
 import './styles/mobile.css'
 
 
@@ -45,6 +46,23 @@ export default function App() {
     const onPopState = () => setPage(routeToPage[window.location.pathname] || 'Overview')
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    if (window.location.pathname === '/network') return undefined
+    const preload = () => {
+      loadJobGraph(60).catch(() => {})
+      if (window.WebGLRenderingContext) import('3d-force-graph').catch(() => {})
+    }
+    let idleId
+    const timer = window.setTimeout(() => {
+      if (window.requestIdleCallback) idleId = window.requestIdleCallback(preload, { timeout: 5000 })
+      else preload()
+    }, 2000)
+    return () => {
+      window.clearTimeout(timer)
+      if (idleId != null) window.cancelIdleCallback(idleId)
+    }
   }, [])
 
   const navigate = (nextPage) => {

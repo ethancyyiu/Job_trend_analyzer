@@ -23,7 +23,6 @@
 .network-stage-top button { padding: 7px 9px; color: #53616e; border: 1px solid #dce1e6; border-radius: 6px; background: #ffffffd9; cursor: pointer; font: 11px Inter, sans-serif; }
 .network-stage-top button:hover:not(:disabled) { background: #fff; }
 .network-stage-top button:disabled { opacity: .45; cursor: default; }
-.network-live-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #67d6bc; box-shadow: 0 0 10px #67d6bc; }
 .network-stage-bottom { position: absolute; z-index: 2; right: 16px; bottom: 14px; color: #7b8791; font: 10px 'JetBrains Mono', monospace; pointer-events: none; }
 .network-canvas { position: absolute; inset: 0; visibility: hidden; }
 .network-canvas.ready { visibility: visible; }

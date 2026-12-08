@@ -35,6 +35,7 @@ class SQLiteEmbeddingStore:
             )
         """)
         self.connection.commit()
+        self._text_count: int | None = None
 
     def close(self):
         self.connection.close()
@@ -80,6 +81,8 @@ class SQLiteEmbeddingStore:
                 VALUES (?, ?, ?, ?, ?)
             """, [(job.job_id, job.content_hash, job.preprocess_version,
                      job.title, job.search_text) for job in changed])
+        if changed:
+            self._text_count = None
         return len(changed)
 
     def keyword_ranks(self, query: str, eligible: dict[int, tuple[str, str]],
@@ -89,11 +92,26 @@ class SQLiteEmbeddingStore:
         if not terms or not eligible:
             return []
         expression = " OR ".join('"' + term + '"' for term in terms)
-        rows = self.connection.execute("""
+        sql = """
             SELECT rowid, content_hash, preprocess_version,
                    bm25(job_texts, 0, 0, 3, 1) AS rank
             FROM job_texts WHERE job_texts MATCH ? ORDER BY rank, rowid
-        """, (expression,))
+        """
+        if self._text_count is None:
+            self._text_count = self.connection.execute("SELECT COUNT(*) FROM job_texts").fetchone()[0]
+        if len(eligible) == self._text_count:
+            # SQL top-k avoids sorting/materializing every broad match in Python.
+            # Expand when stale rows are skipped so the valid ranked prefix stays exact.
+            depth = min(limit, self._text_count)
+            while depth:
+                rows = self.connection.execute(sql + " LIMIT ?", (expression, depth)).fetchall()
+                matches = [(job_id, -float(rank)) for job_id, content_hash, version, rank in rows
+                           if eligible.get(job_id) == (content_hash, version)]
+                if len(matches) >= limit or len(rows) < depth or depth == self._text_count:
+                    return matches[:limit]
+                depth = min(self._text_count, depth * 2)
+            return []
+        rows = self.connection.execute(sql, (expression,))
         matches = []
         for job_id, content_hash, version, rank in rows:
             if eligible.get(job_id) == (content_hash, version):
@@ -114,6 +132,19 @@ class SQLiteEmbeddingStore:
             covered += sum(hashes.get(job.job_id) == (job.content_hash, job.preprocess_version)
                            for job in part)
         return covered
+
+    def prune_jobs(self, removed_ids: list[int]) -> int:
+        """Explicitly remove IDs confirmed absent from a compatible full source export."""
+        if not removed_ids:
+            return 0
+        with self.connection:
+            for offset in range(0, len(removed_ids), 500):
+                part = removed_ids[offset:offset + 500]
+                placeholders = ",".join("?" for _ in part)
+                self.connection.execute(f"DELETE FROM job_texts WHERE rowid IN ({placeholders})", part)
+                self.connection.execute(f"DELETE FROM job_embeddings WHERE job_id IN ({placeholders})", part)
+        self._text_count = None
+        return len(removed_ids)
 
     def vectors_for(self, jobs: list[JobDocument], model_id: str) -> tuple[list[JobDocument], np.ndarray]:
         if not jobs:

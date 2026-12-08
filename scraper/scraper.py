@@ -212,3 +212,9 @@ if __name__ == "__main__":
         get_job_graph(Response(), 200)
     except Exception:
         log.exception("Job network prewarm failed; the API can rebuild it on demand")
+
+    # Opt in only on a worker with persistent index storage and retrieval dependencies.
+    if os.getenv("MARKET_PULSE_INDEX_DIR"):
+        from retrieval.refresh_index import post_scrape_refresh
+        result = post_scrape_refresh()
+        log.info("Local retrieval index refreshed: %s", result["cache"])

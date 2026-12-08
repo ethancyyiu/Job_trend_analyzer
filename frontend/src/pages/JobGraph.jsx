@@ -23,6 +23,7 @@ const overlap = (left, right) => {
   return shared / (left.size + right.size - shared)
 }
 const balanceSparseGraph = (payload) => {
+  if (payload.mode === 'local-encoder') return payload
   const { nodes, links } = payload
   if (nodes.length < 2) return payload
   const index = new Map(nodes.map((node, i) => [String(node.id), i]))
@@ -189,8 +190,8 @@ export default function JobGraph() {
   const selectedLinks = useMemo(() => links.filter((link) => link.source === selectedId || link.target === selectedId).sort((a, b) => b.score - a.score), [links, selectedId])
   useEffect(() => {
     visibleGraphRef.current = { nodes: visibleNodes, links: visibleLinks }
-    if (graphRef.current) graphRef.current.graphData({ nodes: visibleNodes.map((node) => ({ ...node })), links: visibleLinks.map((link) => ({ ...link })) })
-  }, [visibleNodes, visibleLinks])
+    if (graphRef.current) graphRef.current.graphData({ nodes: visibleNodes.map((node) => data?.layout === 'umap-3d' ? { ...node, fx: node.x, fy: node.y, fz: node.z } : { ...node }), links: visibleLinks.map((link) => ({ ...link })) })
+  }, [visibleNodes, visibleLinks, data])
   useEffect(() => {
     const element = canvasRef.current
     if (!webgl || !data?.nodes.length || !element) return undefined
@@ -231,7 +232,7 @@ export default function JobGraph() {
             setSelectedId(node.id)
             aimAt(graph, node, reducedMotion)
           })
-          .warmupTicks(45).cooldownTicks(0)
+          .warmupTicks(data.layout === 'umap-3d' ? 1 : 45).cooldownTicks(0)
           .onEngineStop(() => {
             if (fitted) return
             fitted = true
@@ -251,7 +252,16 @@ export default function JobGraph() {
         if (graph.renderer) graph.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25))
         graph.controls().addEventListener('change', syncZoom)
         const visible = visibleGraphRef.current
-        graph.graphData({ nodes: visible.nodes.map((node) => ({ ...node })), links: visible.links.map((link) => ({ ...link })) })
+        if (data.layout === 'umap-3d') fitted = true
+        graph.graphData({ nodes: visible.nodes.map((node) => data.layout === 'umap-3d' ? { ...node, fx: node.x, fy: node.y, fz: node.z } : { ...node }), links: visible.links.map((link) => ({ ...link })) })
+        if (data.layout === 'umap-3d') {
+          fitFrame = window.requestAnimationFrame(() => {
+            if (cancelled) return
+            baseDistanceRef.current = fitAll(graph)
+            setZoomLevel(50)
+            setGraphReady(true)
+          })
+        }
       } catch (setupError) {
         console.warn('Job graph could not initialize', setupError)
         setGraphError(true)
@@ -332,7 +342,7 @@ export default function JobGraph() {
           {data && webgl && !graphError && graphReady && nodes.length > 0 && <div className="network-zoom" aria-label="Graph zoom controls"><button type="button" aria-label="Zoom in" onClick={() => setZoom(zoomLevel + 10)}>+</button><span className="network-zoom-track"><input type="range" min="0" max="100" value={zoomLevel} aria-label="Graph zoom level" onChange={(event) => setZoom(event.target.value)} /></span><button type="button" aria-label="Zoom out" onClick={() => setZoom(zoomLevel - 10)}>−</button></div>}
           <div className="network-stage-bottom">Drag to rotate · Scroll to zoom · Select a node to explore</div>
         </div>
-        <div className="network-note">Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.localLinks ? 'Some thin links use local text overlap because the API returned a sparse graph.' : data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</div>
+        <div className="network-note">{data?.mode === 'local-encoder' ? `Links use measured ${data.model_id?.startsWith('market-pulse/') ? 'Market Pulse encoder' : 'BGE-small'} embedding cosine. ${data.layout === 'umap-3d' ? 'The fixed 3D projection preserves some neighbours but its distances are approximate.' : 'The force layout is approximate.'} Cosine is not a match probability.` : <>Distances are approximate: this force layout reflects the strongest links, not exact similarity values. Scores combine role text, skills, and title signals; they are not match probabilities. {data?.localLinks ? 'Some thin links use local text overlap because the API returned a sparse graph.' : data?.mode === 'text fallback' ? 'Text comparison is in use while semantic embeddings are unavailable.' : 'Description similarity uses semantic embeddings.'}</>}</div>
         <section className="network-legend" aria-label="Graph legend"><strong>LEGEND</strong><div>{Object.entries(COLORS).map(([key, color]) => <span key={key}><i style={{ background: color }} />{categoryName(key)}</span>)}</div><p>Darker, thicker lines indicate stronger similarity. Thin, pale lines show weaker supported matches for isolated roles. Roles without a useful match stay unconnected; filters can hide links.</p></section>
         <section className="network-results"><div className="network-section-title"><h2>Visible roles</h2><span>{visibleNodes.length} results</span></div><div className="network-role-list">{visibleNodes.slice(0, showAllResults ? undefined : 12).map((node) => <button type="button" key={node.id} className={selectedId === node.id ? 'active' : ''} onClick={() => focusNode(node.id)}><i style={{ background: colorFor(node.category) }} /><span><strong>{node.title}</strong><small>{node.company || 'Company not listed'} · {node.location || 'Location not listed'}</small></span><span aria-hidden="true">↗</span></button>)}</div>{visibleNodes.length > 12 && <button className="network-show-all" onClick={() => setShowAllResults((value) => !value)}>{showAllResults ? 'Show fewer roles' : `Show all ${visibleNodes.length} roles`}</button>}</section>
       </div>

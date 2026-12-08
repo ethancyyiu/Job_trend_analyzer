@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import cached_property
+from hashlib import sha256
 import logging
+from pathlib import Path
 
 import numpy as np
 
@@ -18,6 +20,7 @@ class ModelSpec:
     dimensions: int
     query_prefix: str
     passage_prefix: str
+    load_path: str | None = None
 
     @property
     def model_id(self) -> str:
@@ -33,6 +36,21 @@ MODELS = {
 }
 
 
+def local_model_spec(path: str | Path, *, base: ModelSpec = MODELS["bge-small"]) -> ModelSpec:
+    """Bind a locally saved encoder to a content-derived embedding namespace."""
+    folder = Path(path).resolve()
+    if not (folder / "modules.json").is_file():
+        raise ValueError("Expected a saved Sentence Transformers model directory")
+    digest = sha256()
+    for file in sorted(item for item in folder.rglob("*") if item.is_file()):
+        digest.update(file.relative_to(folder).as_posix().encode("utf-8"))
+        with file.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+    return ModelSpec("market-pulse/bge-small", digest.hexdigest(), base.dimensions,
+                     base.query_prefix, base.passage_prefix, str(folder))
+
+
 class LocalEmbedder:
     def __init__(self, spec: ModelSpec, *, local_files_only: bool = True):
         self.spec = spec
@@ -45,9 +63,11 @@ class LocalEmbedder:
         except ImportError as error:
             raise RuntimeError("Install requirements-retrieval.txt in the offline worker") from error
         logger.info("Loading %s on CPU", self.spec.model_id)
+        source = self.spec.load_path or self.spec.name
+        options = {} if self.spec.load_path else {"revision": self.spec.revision}
         model = SentenceTransformer(
-            self.spec.name, revision=self.spec.revision, device="cpu",
-            trust_remote_code=False, local_files_only=self.local_files_only,
+            source, device="cpu", trust_remote_code=False,
+            local_files_only=self.local_files_only, **options,
         )
         model.max_seq_length = 512
         if model.get_sentence_embedding_dimension() != self.spec.dimensions:

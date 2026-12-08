@@ -1,5 +1,8 @@
 # Semantic retrieval foundation
 
+For the local question-answering and deterministic analysis prototype, see
+[RAG_README.md](RAG_README.md).
+
 This package is an offline development pipeline. It reads `postings` through a
 read-only PostgreSQL session, preserves source fields in `JobDocument`, prepares
 versioned model text, embeds changed records locally, and searches an ignored
@@ -132,6 +135,142 @@ both v1 and v2 experiment vectors. These numbers do not establish full-corpus
 production latency or Render memory fit.
 
 ## Next phase
+
+### Manual relevance review and reranker experiment
+
+The frozen full-corpus snapshot is `.retrieval-cache/jobs-2026-12-07.jsonl`
+(21,713 records, max ID 231941). The initial 18-query candidate review is
+`.retrieval-cache/hybrid-review-v2.json`. It contains 274 unique query-job
+pairs after deduplication within each query. The review is unjudged; its
+`description_excerpt` is only a preview. Use the local page to see the complete
+original description plus separately extracted duties and requirements:
+
+```powershell
+.\.venv\Scripts\python.exe -m retrieval.annotate
+```
+
+Open `http://127.0.0.1:8765/`. Read the query and the complete posting, then
+choose `0` irrelevant (wrong role or violates a hard location constraint),
+`1` marginal (related but misses a main requirement), `2` relevant (satisfies
+the main intent), or `3` highly relevant (strong, specific match).
+Number keys also save. The page shows one candidate once per query, in a
+stable order unrelated to retrieval method. `Next unjudged` skips completed
+items. Each score is saved immediately and atomically to
+`.retrieval-cache/human-judgments-v2.json`; restarting resumes progress.
+Relevance is specific to the query, so the same job can receive different
+grades for different queries. Do not edit `review_pool[].judgment` in a report:
+reports are generated output and can be replaced. Human labels stay separate
+from any fixture or automatically generated labels.
+
+To include reranker candidates in the same blinded review, first cache the
+public, pinned TinyBERT cross-encoder model (about 18 MB of weights), then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m retrieval.evaluate --queries retrieval\eval_queries_v2.json --snapshot .retrieval-cache\jobs-2026-12-07.jsonl --cache .retrieval-cache\full-corpus.sqlite3 --reranker tinybert-l2 --rerank-candidates 20 --rerank-batch-size 8 --skip-baseline --allow-model-download --review --output .retrieval-cache\reranker-review-v2.json
+.\.venv\Scripts\python.exe -m retrieval.annotate --review .retrieval-cache\reranker-review-v2.json
+```
+
+The [TinyBERT-L2 model](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2)
+has about 18 MB of weights and a pinned revision in `rerank.py`. The
+[MiniLM-L6 model](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2)
+is another selectable pretrained baseline, but has not been benchmarked here;
+pass `--rerank-revision` to pin an experiment with it. The reranker is optional.
+The CLI defaults to cached weights only; use
+`--allow-model-download` for a first download. `--reranker`,
+`--rerank-candidates`, `--rerank-batch-size`, `--rerank-revision`, and `--k`
+control the experiment. The same query text and frozen corpus feed all methods;
+metadata filters are applied before ranking. The reranker scores the bounded
+top hybrid candidates, using each posting's existing prepared search text.
+It adds no production dependency or database write.
+
+After the entire pooled candidate set for a query is judged, rerun evaluation
+with `--labels .retrieval-cache\human-judgments-v2.json` to calculate
+Precision@10, pooled Recall@10, MRR@10, and NDCG@10. Missing judgments are
+never counted as irrelevant: quality metrics for a query remain absent until
+its union of top-ten results is fully labeled. Recall uses only *known relevant
+jobs in the judged pool* as its denominator; it is not full-corpus recall.
+The report also checks whether ranked IDs satisfy the implemented metadata
+predicate; this does not independently verify real-world locations or work
+eligibility. The source schema lacks an employment-type field for a strict
+employment-type filter.
+
+```powershell
+.\.venv\Scripts\python.exe -m retrieval.evaluate --queries retrieval\eval_queries_v2.json --snapshot .retrieval-cache\jobs-2026-12-07.jsonl --cache .retrieval-cache\full-corpus.sqlite3 --reranker tinybert-l2 --rerank-candidates 20 --rerank-batch-size 8 --skip-baseline --labels .retrieval-cache\human-judgments-v2.json --output .retrieval-cache\reranker-scored-v2.json
+```
+
+Latency includes keyword and semantic work for hybrid search; reranked latency
+adds cross-encoder inference. Model loading time is reported separately. The
+first semantic query also includes cold BGE loading. The report includes both
+all-query and warm (first query excluded) p50/p95 timings, plus cross-encoder
+inference timing. Measured process RSS requires `psutil`; its change includes
+Python and framework allocations, not only model weights.
+
+`python -m retrieval.prepare_benchmark` generates 130 development, 30
+validation, and 40 held-out, unlabeled v3 queries in separate JSON files. The six query families
+cover role, skill, location, complex, similar-role, and ambiguous or possibly
+unanswerable searches. Five variants of each topic stay in the same split;
+the 200 queries therefore represent 40 topic groups, not 200 independent
+topics. These are proposed annotation prompts, not validated relevance cases.
+Do not tune on the held-out set or use its results to choose models. Keep
+candidate pools and human labels separate for each split, and group duplicate
+postings before claiming independent held-out quality. The v2 18-query pilot
+remains a separate development artifact.
+
+#### Local CPU timing, December 7, 2026
+
+The 18-query v2 run used the frozen 21,713-posting snapshot, BGE-small,
+TinyBERT-L2 over the top 20 hybrid candidates, batch size 8, and `k=10`.
+The machine had four logical Intel CPUs and 7.8 GB RAM on Windows 11.
+The deterministic resume scorer was omitted from this four-method comparison.
+The first query is excluded from warm timings because it loads BGE.
+
+| Method | Warm p50 | Warm p95 |
+| --- | ---: | ---: |
+| Keyword | 311 ms | 2,026 ms |
+| Semantic | 318 ms | 553 ms |
+| Hybrid | 659 ms | 2,580 ms |
+| Hybrid + TinyBERT | 930 ms | 2,852 ms |
+
+Cross-encoder inference alone had p50 274 ms and p95 864 ms. Its measured
+load was 72 ms after the BGE process had already loaded Sentence Transformers.
+Process RSS was about 896 MB just before the cross-encoder load, 901 MB just
+after load, and 998 MB at the end of inference; these are whole-process
+measurements, not model-only allocation. The first query made all-query p95
+roughly 18–19 seconds for semantic and hybrid methods. Three filtered queries
+had zero violations of the implemented filter predicate. All 21,713 snapshot
+jobs were covered by both local indexes. The union of the four top-ten result
+sets contains 411 distinct query-job pairs. None has a human judgment, so
+ranking quality and reranker benefit are unknown. These timings are local CPU
+measurements, not production latency guarantees. `render.yaml` installs only
+`requirements.txt`; the cross-encoder and local SQLite index are not available
+in the current web service. The service instance memory limit is not recorded
+in this repository, so capacity for the roughly 1 GB local process is unverified.
+
+To build and annotate the larger development pool, use the same frozen index:
+
+```powershell
+.\.venv\Scripts\python.exe -m retrieval.evaluate --queries retrieval\eval_queries_v3_development.json --snapshot .retrieval-cache\jobs-2026-12-07.jsonl --cache .retrieval-cache\full-corpus.sqlite3 --reranker tinybert-l2 --skip-baseline --review --output .retrieval-cache\v3-development-review.json
+.\.venv\Scripts\python.exe -m retrieval.annotate --queries retrieval\eval_queries_v3_development.json --review .retrieval-cache\v3-development-review.json --labels .retrieval-cache\human-judgments-v3-development.json
+```
+
+Use validation for the final configuration choice, then run held-out retrieval
+and annotation once after the model and parameters are locked. Use separate
+label files for all three splits. Query
+group separation prevents repeated topic variants from crossing splits, but
+posting duplicates and unjudged relevant jobs still limit any quality claim.
+
+The live 3D Job Network currently uses cached Gemini embeddings when all
+selected jobs have them; otherwise it falls back to lexical vectors. Its edge
+score mixes description cosine (50%), normalized skill overlap (30%), and
+title overlap (20%). The browser can also add weaker local text-overlap links
+when the API graph is sparse. It does not use this BGE/SQLite snapshot. Reuse would
+require an approved, versioned BGE embedding store accessible to the API and
+matching job IDs and text hashes. A later RAG integration can pass retrieved
+job IDs to the graph and draw their BGE-space neighbours, while showing the
+source postings and labeling projected distances as approximate. No frontend
+or production graph changes are part of this experiment.
+
+## Longer-term evaluation work
 
 1. Review the pooled v2 candidates and add independent relevance judgments
    (`0` irrelevant, `1` marginal, `2` relevant, `3` highly relevant) to the

@@ -1,0 +1,349 @@
+{
+  "benchmark_version": "v3",
+  "split": "validation",
+  "pool": "full",
+  "max_id": 231941,
+  "query_source": "curated topic templates; no posting-derived labels",
+  "queries": [
+    {
+      "id": "role_analytics_engineer_1",
+      "group_id": "role_analytics_engineer",
+      "type": "role",
+      "text": "Analytics Engineer working on warehouse transformations",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "Snowflake"
+      ]
+    },
+    {
+      "id": "role_analytics_engineer_2",
+      "group_id": "role_analytics_engineer",
+      "type": "role",
+      "text": "Entry-level Analytics Engineer using dbt, Snowflake",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "Snowflake"
+      ]
+    },
+    {
+      "id": "role_analytics_engineer_3",
+      "group_id": "role_analytics_engineer",
+      "type": "role",
+      "text": "Analytics Engineer internship focused on warehouse transformations",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "Snowflake"
+      ]
+    },
+    {
+      "id": "role_analytics_engineer_4",
+      "group_id": "role_analytics_engineer",
+      "type": "role",
+      "text": "Senior Analytics Engineer leading warehouse transformations",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "Snowflake"
+      ]
+    },
+    {
+      "id": "role_analytics_engineer_5",
+      "group_id": "role_analytics_engineer",
+      "type": "role",
+      "text": "Analytics Engineer position requiring dbt, Snowflake for warehouse transformations",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "Snowflake"
+      ]
+    },
+    {
+      "id": "skills_terraform_1",
+      "group_id": "skills_terraform",
+      "type": "skills",
+      "text": "Jobs using Terraform, AWS for infrastructure automation",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "Terraform",
+        "AWS"
+      ]
+    },
+    {
+      "id": "skills_terraform_2",
+      "group_id": "skills_terraform",
+      "type": "skills",
+      "text": "Cloud Engineer with Terraform, AWS experience",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "Terraform",
+        "AWS"
+      ]
+    },
+    {
+      "id": "skills_terraform_3",
+      "group_id": "skills_terraform",
+      "type": "skills",
+      "text": "infrastructure automation roles requiring Terraform, AWS",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "Terraform",
+        "AWS"
+      ]
+    },
+    {
+      "id": "skills_terraform_4",
+      "group_id": "skills_terraform",
+      "type": "skills",
+      "text": "Entry-level work applying Terraform, AWS to infrastructure automation",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "Terraform",
+        "AWS"
+      ]
+    },
+    {
+      "id": "skills_terraform_5",
+      "group_id": "skills_terraform",
+      "type": "skills",
+      "text": "Senior specialist using Terraform, AWS for infrastructure automation",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "Terraform",
+        "AWS"
+      ]
+    },
+    {
+      "id": "metadata_calgary_1",
+      "group_id": "metadata_calgary",
+      "type": "metadata",
+      "text": "Cloud Engineer jobs in Calgary using AWS, Kubernetes",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "AWS",
+        "Kubernetes"
+      ],
+      "filters": {
+        "location": "Calgary"
+      }
+    },
+    {
+      "id": "metadata_calgary_2",
+      "group_id": "metadata_calgary",
+      "type": "metadata",
+      "text": "Entry-level Cloud Engineer in Calgary",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "AWS",
+        "Kubernetes"
+      ],
+      "filters": {
+        "location": "Calgary"
+      }
+    },
+    {
+      "id": "metadata_calgary_3",
+      "group_id": "metadata_calgary",
+      "type": "metadata",
+      "text": "Cloud Engineer internship based in Calgary",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "AWS",
+        "Kubernetes"
+      ],
+      "filters": {
+        "location": "Calgary"
+      }
+    },
+    {
+      "id": "metadata_calgary_4",
+      "group_id": "metadata_calgary",
+      "type": "metadata",
+      "text": "Senior Cloud Engineer positions in Calgary",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "AWS",
+        "Kubernetes"
+      ],
+      "filters": {
+        "location": "Calgary"
+      }
+    },
+    {
+      "id": "metadata_calgary_5",
+      "group_id": "metadata_calgary",
+      "type": "metadata",
+      "text": "AWS, Kubernetes roles near Calgary",
+      "target_title": "Cloud Engineer",
+      "skills": [
+        "AWS",
+        "Kubernetes"
+      ],
+      "filters": {
+        "location": "Calgary"
+      }
+    },
+    {
+      "id": "complex_privacy_1",
+      "group_id": "complex_privacy",
+      "type": "complex",
+      "text": "Privacy Engineer building data minimization and access controls rather than general compliance administration",
+      "target_title": "Privacy Engineer",
+      "skills": [
+        "general compliance administration"
+      ]
+    },
+    {
+      "id": "complex_privacy_2",
+      "group_id": "complex_privacy",
+      "type": "complex",
+      "text": "Find Privacy Engineer roles centered on data minimization and access controls; exclude general compliance administration",
+      "target_title": "Privacy Engineer",
+      "skills": [
+        "general compliance administration"
+      ]
+    },
+    {
+      "id": "complex_privacy_3",
+      "group_id": "complex_privacy",
+      "type": "complex",
+      "text": "Entry-level Privacy Engineer doing data minimization and access controls instead of general compliance administration",
+      "target_title": "Privacy Engineer",
+      "skills": [
+        "general compliance administration"
+      ]
+    },
+    {
+      "id": "complex_privacy_4",
+      "group_id": "complex_privacy",
+      "type": "complex",
+      "text": "Senior Privacy Engineer responsible for data minimization and access controls, not general compliance administration",
+      "target_title": "Privacy Engineer",
+      "skills": [
+        "general compliance administration"
+      ]
+    },
+    {
+      "id": "complex_privacy_5",
+      "group_id": "complex_privacy",
+      "type": "complex",
+      "text": "Jobs where the main work is data minimization and access controls and not general compliance administration",
+      "target_title": "Privacy Engineer",
+      "skills": [
+        "general compliance administration"
+      ]
+    },
+    {
+      "id": "similar_job_firmware_1",
+      "group_id": "similar_job_firmware",
+      "type": "similar_job",
+      "text": "Jobs similar to a embedded software engineer writing firmware for devices",
+      "target_title": "embedded software engineer",
+      "skills": [
+        "C++",
+        "RTOS"
+      ]
+    },
+    {
+      "id": "similar_job_firmware_2",
+      "group_id": "similar_job_firmware",
+      "type": "similar_job",
+      "text": "Alternative roles for a embedded software engineer writing firmware for devices",
+      "target_title": "embedded software engineer",
+      "skills": [
+        "C++",
+        "RTOS"
+      ]
+    },
+    {
+      "id": "similar_job_firmware_3",
+      "group_id": "similar_job_firmware",
+      "type": "similar_job",
+      "text": "Positions with comparable duties to a embedded software engineer writing firmware for devices",
+      "target_title": "embedded software engineer",
+      "skills": [
+        "C++",
+        "RTOS"
+      ]
+    },
+    {
+      "id": "similar_job_firmware_4",
+      "group_id": "similar_job_firmware",
+      "type": "similar_job",
+      "text": "Related jobs requiring C++, RTOS and writing firmware for devices",
+      "target_title": "embedded software engineer",
+      "skills": [
+        "C++",
+        "RTOS"
+      ]
+    },
+    {
+      "id": "similar_job_firmware_5",
+      "group_id": "similar_job_firmware",
+      "type": "similar_job",
+      "text": "Find another role like a embedded software engineer writing firmware for devices",
+      "target_title": "embedded software engineer",
+      "skills": [
+        "C++",
+        "RTOS"
+      ]
+    },
+    {
+      "id": "ambiguous_quantum_1",
+      "group_id": "ambiguous_quantum",
+      "type": "ambiguous",
+      "text": "Quantum Hardware Engineer doing superconducting qubit fabrication",
+      "target_title": "Quantum Hardware Engineer",
+      "skills": [
+        "quantum",
+        "cryogenics"
+      ]
+    },
+    {
+      "id": "ambiguous_quantum_2",
+      "group_id": "ambiguous_quantum",
+      "type": "ambiguous",
+      "text": "Entry-level Quantum Hardware Engineer with quantum, cryogenics",
+      "target_title": "Quantum Hardware Engineer",
+      "skills": [
+        "quantum",
+        "cryogenics"
+      ]
+    },
+    {
+      "id": "ambiguous_quantum_3",
+      "group_id": "ambiguous_quantum",
+      "type": "ambiguous",
+      "text": "What postings fit superconducting qubit fabrication?",
+      "target_title": "Quantum Hardware Engineer",
+      "skills": [
+        "quantum",
+        "cryogenics"
+      ]
+    },
+    {
+      "id": "ambiguous_quantum_4",
+      "group_id": "ambiguous_quantum",
+      "type": "ambiguous",
+      "text": "Roles combining superconducting qubit fabrication and quantum, cryogenics",
+      "target_title": "Quantum Hardware Engineer",
+      "skills": [
+        "quantum",
+        "cryogenics"
+      ]
+    },
+    {
+      "id": "ambiguous_quantum_5",
+      "group_id": "ambiguous_quantum",
+      "type": "ambiguous",
+      "text": "Specialist in superconducting qubit fabrication",
+      "target_title": "Quantum Hardware Engineer",
+      "skills": [
+        "quantum",
+        "cryogenics"
+      ]
+    }
+  ]
+}

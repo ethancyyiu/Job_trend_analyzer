@@ -9,6 +9,7 @@ import json
 import logging
 import math
 import os
+from pathlib import Path
 import re
 from time import monotonic
 
@@ -303,7 +304,14 @@ def get_job_graph(response: Response, limit: int = Query(200, ge=60, le=200)):
     if limit not in (60, 75, 90, 200):
         from fastapi import HTTPException
         raise HTTPException(status_code=422, detail="Choose 60, 75, 90, or 200 jobs")
-    remote_enabled = os.getenv("JOB_GRAPH_REMOTE_EMBEDDINGS", "").casefold() in ("1", "true", "yes")
-    payload = _cached_graph(limit, remote_enabled, int(monotonic() // 300))
+    artifact_dir = os.getenv("JOB_GRAPH_LOCAL_PAYLOAD_DIR")
+    artifact = Path(artifact_dir) / f"{limit}.json" if artifact_dir else None
+    if artifact and artifact.is_file():
+        payload = json.loads(artifact.read_text(encoding="utf-8"))
+        if payload.get("mode") != "local-encoder" or len(payload.get("nodes", [])) > limit:
+            raise ValueError("Invalid local Job Network artifact")
+    else:
+        remote_enabled = os.getenv("JOB_GRAPH_REMOTE_EMBEDDINGS", "").casefold() in ("1", "true", "yes")
+        payload = _cached_graph(limit, remote_enabled, int(monotonic() // 300))
     response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=60"
     return payload

@@ -1,0 +1,1484 @@
+{
+  "benchmark_version": "v3",
+  "split": "development",
+  "pool": "full",
+  "max_id": 231941,
+  "query_source": "curated topic templates; no posting-derived labels",
+  "queries": [
+    {
+      "id": "role_backend_1",
+      "group_id": "role_backend",
+      "type": "role",
+      "text": "Backend Software Engineer working on Python REST APIs and PostgreSQL services",
+      "target_title": "Backend Software Engineer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "role_backend_2",
+      "group_id": "role_backend",
+      "type": "role",
+      "text": "Entry-level Backend Software Engineer using Python, PostgreSQL",
+      "target_title": "Backend Software Engineer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "role_backend_3",
+      "group_id": "role_backend",
+      "type": "role",
+      "text": "Backend Software Engineer internship focused on Python REST APIs and PostgreSQL services",
+      "target_title": "Backend Software Engineer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "role_backend_4",
+      "group_id": "role_backend",
+      "type": "role",
+      "text": "Senior Backend Software Engineer leading Python REST APIs and PostgreSQL services",
+      "target_title": "Backend Software Engineer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "role_backend_5",
+      "group_id": "role_backend",
+      "type": "role",
+      "text": "Backend Software Engineer position requiring Python, PostgreSQL for Python REST APIs and PostgreSQL services",
+      "target_title": "Backend Software Engineer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "role_frontend_1",
+      "group_id": "role_frontend",
+      "type": "role",
+      "text": "Frontend Developer working on accessible React interfaces",
+      "target_title": "Frontend Developer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "role_frontend_2",
+      "group_id": "role_frontend",
+      "type": "role",
+      "text": "Entry-level Frontend Developer using React, TypeScript",
+      "target_title": "Frontend Developer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "role_frontend_3",
+      "group_id": "role_frontend",
+      "type": "role",
+      "text": "Frontend Developer internship focused on accessible React interfaces",
+      "target_title": "Frontend Developer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "role_frontend_4",
+      "group_id": "role_frontend",
+      "type": "role",
+      "text": "Senior Frontend Developer leading accessible React interfaces",
+      "target_title": "Frontend Developer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "role_frontend_5",
+      "group_id": "role_frontend",
+      "type": "role",
+      "text": "Frontend Developer position requiring React, TypeScript for accessible React interfaces",
+      "target_title": "Frontend Developer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "role_data_engineer_1",
+      "group_id": "role_data_engineer",
+      "type": "role",
+      "text": "Data Engineer working on reliable batch ETL pipelines",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Python",
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "role_data_engineer_2",
+      "group_id": "role_data_engineer",
+      "type": "role",
+      "text": "Entry-level Data Engineer using Python, SQL, Airflow",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Python",
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "role_data_engineer_3",
+      "group_id": "role_data_engineer",
+      "type": "role",
+      "text": "Data Engineer internship focused on reliable batch ETL pipelines",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Python",
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "role_data_engineer_4",
+      "group_id": "role_data_engineer",
+      "type": "role",
+      "text": "Senior Data Engineer leading reliable batch ETL pipelines",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Python",
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "role_data_engineer_5",
+      "group_id": "role_data_engineer",
+      "type": "role",
+      "text": "Data Engineer position requiring Python, SQL, Airflow for reliable batch ETL pipelines",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Python",
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "role_bi_analyst_1",
+      "group_id": "role_bi_analyst",
+      "type": "role",
+      "text": "Business Intelligence Analyst working on Power BI dashboards and reporting",
+      "target_title": "Business Intelligence Analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "role_bi_analyst_2",
+      "group_id": "role_bi_analyst",
+      "type": "role",
+      "text": "Entry-level Business Intelligence Analyst using Power BI, SQL",
+      "target_title": "Business Intelligence Analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "role_bi_analyst_3",
+      "group_id": "role_bi_analyst",
+      "type": "role",
+      "text": "Business Intelligence Analyst internship focused on Power BI dashboards and reporting",
+      "target_title": "Business Intelligence Analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "role_bi_analyst_4",
+      "group_id": "role_bi_analyst",
+      "type": "role",
+      "text": "Senior Business Intelligence Analyst leading Power BI dashboards and reporting",
+      "target_title": "Business Intelligence Analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "role_bi_analyst_5",
+      "group_id": "role_bi_analyst",
+      "type": "role",
+      "text": "Business Intelligence Analyst position requiring Power BI, SQL for Power BI dashboards and reporting",
+      "target_title": "Business Intelligence Analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "role_ml_engineer_1",
+      "group_id": "role_ml_engineer",
+      "type": "role",
+      "text": "Machine Learning Engineer working on production model deployment",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "role_ml_engineer_2",
+      "group_id": "role_ml_engineer",
+      "type": "role",
+      "text": "Entry-level Machine Learning Engineer using PyTorch, Python",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "role_ml_engineer_3",
+      "group_id": "role_ml_engineer",
+      "type": "role",
+      "text": "Machine Learning Engineer internship focused on production model deployment",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "role_ml_engineer_4",
+      "group_id": "role_ml_engineer",
+      "type": "role",
+      "text": "Senior Machine Learning Engineer leading production model deployment",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "role_ml_engineer_5",
+      "group_id": "role_ml_engineer",
+      "type": "role",
+      "text": "Machine Learning Engineer position requiring PyTorch, Python for production model deployment",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_fastapi_1",
+      "group_id": "skills_fastapi",
+      "type": "skills",
+      "text": "Jobs using FastAPI, Python for building web APIs",
+      "target_title": "Backend Developer",
+      "skills": [
+        "FastAPI",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_fastapi_2",
+      "group_id": "skills_fastapi",
+      "type": "skills",
+      "text": "Backend Developer with FastAPI, Python experience",
+      "target_title": "Backend Developer",
+      "skills": [
+        "FastAPI",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_fastapi_3",
+      "group_id": "skills_fastapi",
+      "type": "skills",
+      "text": "building web APIs roles requiring FastAPI, Python",
+      "target_title": "Backend Developer",
+      "skills": [
+        "FastAPI",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_fastapi_4",
+      "group_id": "skills_fastapi",
+      "type": "skills",
+      "text": "Entry-level work applying FastAPI, Python to building web APIs",
+      "target_title": "Backend Developer",
+      "skills": [
+        "FastAPI",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_fastapi_5",
+      "group_id": "skills_fastapi",
+      "type": "skills",
+      "text": "Senior specialist using FastAPI, Python for building web APIs",
+      "target_title": "Backend Developer",
+      "skills": [
+        "FastAPI",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_react_ts_1",
+      "group_id": "skills_react_ts",
+      "type": "skills",
+      "text": "Jobs using React, TypeScript for building web interfaces",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "skills_react_ts_2",
+      "group_id": "skills_react_ts",
+      "type": "skills",
+      "text": "Frontend Engineer with React, TypeScript experience",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "skills_react_ts_3",
+      "group_id": "skills_react_ts",
+      "type": "skills",
+      "text": "building web interfaces roles requiring React, TypeScript",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "skills_react_ts_4",
+      "group_id": "skills_react_ts",
+      "type": "skills",
+      "text": "Entry-level work applying React, TypeScript to building web interfaces",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "skills_react_ts_5",
+      "group_id": "skills_react_ts",
+      "type": "skills",
+      "text": "Senior specialist using React, TypeScript for building web interfaces",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "skills_airflow_spark_1",
+      "group_id": "skills_airflow_spark",
+      "type": "skills",
+      "text": "Jobs using Airflow, Spark for batch data pipelines",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Airflow",
+        "Spark"
+      ]
+    },
+    {
+      "id": "skills_airflow_spark_2",
+      "group_id": "skills_airflow_spark",
+      "type": "skills",
+      "text": "Data Engineer with Airflow, Spark experience",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Airflow",
+        "Spark"
+      ]
+    },
+    {
+      "id": "skills_airflow_spark_3",
+      "group_id": "skills_airflow_spark",
+      "type": "skills",
+      "text": "batch data pipelines roles requiring Airflow, Spark",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Airflow",
+        "Spark"
+      ]
+    },
+    {
+      "id": "skills_airflow_spark_4",
+      "group_id": "skills_airflow_spark",
+      "type": "skills",
+      "text": "Entry-level work applying Airflow, Spark to batch data pipelines",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Airflow",
+        "Spark"
+      ]
+    },
+    {
+      "id": "skills_airflow_spark_5",
+      "group_id": "skills_airflow_spark",
+      "type": "skills",
+      "text": "Senior specialist using Airflow, Spark for batch data pipelines",
+      "target_title": "Data Engineer",
+      "skills": [
+        "Airflow",
+        "Spark"
+      ]
+    },
+    {
+      "id": "skills_dbt_sql_1",
+      "group_id": "skills_dbt_sql",
+      "type": "skills",
+      "text": "Jobs using dbt, SQL for warehouse data modeling",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "SQL"
+      ]
+    },
+    {
+      "id": "skills_dbt_sql_2",
+      "group_id": "skills_dbt_sql",
+      "type": "skills",
+      "text": "Analytics Engineer with dbt, SQL experience",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "SQL"
+      ]
+    },
+    {
+      "id": "skills_dbt_sql_3",
+      "group_id": "skills_dbt_sql",
+      "type": "skills",
+      "text": "warehouse data modeling roles requiring dbt, SQL",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "SQL"
+      ]
+    },
+    {
+      "id": "skills_dbt_sql_4",
+      "group_id": "skills_dbt_sql",
+      "type": "skills",
+      "text": "Entry-level work applying dbt, SQL to warehouse data modeling",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "SQL"
+      ]
+    },
+    {
+      "id": "skills_dbt_sql_5",
+      "group_id": "skills_dbt_sql",
+      "type": "skills",
+      "text": "Senior specialist using dbt, SQL for warehouse data modeling",
+      "target_title": "Analytics Engineer",
+      "skills": [
+        "dbt",
+        "SQL"
+      ]
+    },
+    {
+      "id": "skills_pytorch_1",
+      "group_id": "skills_pytorch",
+      "type": "skills",
+      "text": "Jobs using PyTorch, Python for deep learning inference",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_pytorch_2",
+      "group_id": "skills_pytorch",
+      "type": "skills",
+      "text": "Machine Learning Engineer with PyTorch, Python experience",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_pytorch_3",
+      "group_id": "skills_pytorch",
+      "type": "skills",
+      "text": "deep learning inference roles requiring PyTorch, Python",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_pytorch_4",
+      "group_id": "skills_pytorch",
+      "type": "skills",
+      "text": "Entry-level work applying PyTorch, Python to deep learning inference",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_pytorch_5",
+      "group_id": "skills_pytorch",
+      "type": "skills",
+      "text": "Senior specialist using PyTorch, Python for deep learning inference",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "PyTorch",
+        "Python"
+      ]
+    },
+    {
+      "id": "metadata_toronto_1",
+      "group_id": "metadata_toronto",
+      "type": "metadata",
+      "text": "Data Analyst jobs in Toronto using SQL, Excel",
+      "target_title": "Data Analyst",
+      "skills": [
+        "SQL",
+        "Excel"
+      ],
+      "filters": {
+        "location": "Toronto"
+      }
+    },
+    {
+      "id": "metadata_toronto_2",
+      "group_id": "metadata_toronto",
+      "type": "metadata",
+      "text": "Entry-level Data Analyst in Toronto",
+      "target_title": "Data Analyst",
+      "skills": [
+        "SQL",
+        "Excel"
+      ],
+      "filters": {
+        "location": "Toronto"
+      }
+    },
+    {
+      "id": "metadata_toronto_3",
+      "group_id": "metadata_toronto",
+      "type": "metadata",
+      "text": "Data Analyst internship based in Toronto",
+      "target_title": "Data Analyst",
+      "skills": [
+        "SQL",
+        "Excel"
+      ],
+      "filters": {
+        "location": "Toronto"
+      }
+    },
+    {
+      "id": "metadata_toronto_4",
+      "group_id": "metadata_toronto",
+      "type": "metadata",
+      "text": "Senior Data Analyst positions in Toronto",
+      "target_title": "Data Analyst",
+      "skills": [
+        "SQL",
+        "Excel"
+      ],
+      "filters": {
+        "location": "Toronto"
+      }
+    },
+    {
+      "id": "metadata_toronto_5",
+      "group_id": "metadata_toronto",
+      "type": "metadata",
+      "text": "SQL, Excel roles near Toronto",
+      "target_title": "Data Analyst",
+      "skills": [
+        "SQL",
+        "Excel"
+      ],
+      "filters": {
+        "location": "Toronto"
+      }
+    },
+    {
+      "id": "metadata_vancouver_1",
+      "group_id": "metadata_vancouver",
+      "type": "metadata",
+      "text": "Backend Developer jobs in Vancouver using Python, PostgreSQL",
+      "target_title": "Backend Developer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "filters": {
+        "location": "Vancouver"
+      }
+    },
+    {
+      "id": "metadata_vancouver_2",
+      "group_id": "metadata_vancouver",
+      "type": "metadata",
+      "text": "Entry-level Backend Developer in Vancouver",
+      "target_title": "Backend Developer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "filters": {
+        "location": "Vancouver"
+      }
+    },
+    {
+      "id": "metadata_vancouver_3",
+      "group_id": "metadata_vancouver",
+      "type": "metadata",
+      "text": "Backend Developer internship based in Vancouver",
+      "target_title": "Backend Developer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "filters": {
+        "location": "Vancouver"
+      }
+    },
+    {
+      "id": "metadata_vancouver_4",
+      "group_id": "metadata_vancouver",
+      "type": "metadata",
+      "text": "Senior Backend Developer positions in Vancouver",
+      "target_title": "Backend Developer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "filters": {
+        "location": "Vancouver"
+      }
+    },
+    {
+      "id": "metadata_vancouver_5",
+      "group_id": "metadata_vancouver",
+      "type": "metadata",
+      "text": "Python, PostgreSQL roles near Vancouver",
+      "target_title": "Backend Developer",
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "filters": {
+        "location": "Vancouver"
+      }
+    },
+    {
+      "id": "metadata_montreal_1",
+      "group_id": "metadata_montreal",
+      "type": "metadata",
+      "text": "Machine Learning Engineer jobs in Montreal using Python, PyTorch",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "Python",
+        "PyTorch"
+      ],
+      "filters": {
+        "location": "Montreal"
+      }
+    },
+    {
+      "id": "metadata_montreal_2",
+      "group_id": "metadata_montreal",
+      "type": "metadata",
+      "text": "Entry-level Machine Learning Engineer in Montreal",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "Python",
+        "PyTorch"
+      ],
+      "filters": {
+        "location": "Montreal"
+      }
+    },
+    {
+      "id": "metadata_montreal_3",
+      "group_id": "metadata_montreal",
+      "type": "metadata",
+      "text": "Machine Learning Engineer internship based in Montreal",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "Python",
+        "PyTorch"
+      ],
+      "filters": {
+        "location": "Montreal"
+      }
+    },
+    {
+      "id": "metadata_montreal_4",
+      "group_id": "metadata_montreal",
+      "type": "metadata",
+      "text": "Senior Machine Learning Engineer positions in Montreal",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "Python",
+        "PyTorch"
+      ],
+      "filters": {
+        "location": "Montreal"
+      }
+    },
+    {
+      "id": "metadata_montreal_5",
+      "group_id": "metadata_montreal",
+      "type": "metadata",
+      "text": "Python, PyTorch roles near Montreal",
+      "target_title": "Machine Learning Engineer",
+      "skills": [
+        "Python",
+        "PyTorch"
+      ],
+      "filters": {
+        "location": "Montreal"
+      }
+    },
+    {
+      "id": "metadata_waterloo_1",
+      "group_id": "metadata_waterloo",
+      "type": "metadata",
+      "text": "Software Developer jobs in Waterloo using Java, SQL",
+      "target_title": "Software Developer",
+      "skills": [
+        "Java",
+        "SQL"
+      ],
+      "filters": {
+        "location": "Waterloo"
+      }
+    },
+    {
+      "id": "metadata_waterloo_2",
+      "group_id": "metadata_waterloo",
+      "type": "metadata",
+      "text": "Entry-level Software Developer in Waterloo",
+      "target_title": "Software Developer",
+      "skills": [
+        "Java",
+        "SQL"
+      ],
+      "filters": {
+        "location": "Waterloo"
+      }
+    },
+    {
+      "id": "metadata_waterloo_3",
+      "group_id": "metadata_waterloo",
+      "type": "metadata",
+      "text": "Software Developer internship based in Waterloo",
+      "target_title": "Software Developer",
+      "skills": [
+        "Java",
+        "SQL"
+      ],
+      "filters": {
+        "location": "Waterloo"
+      }
+    },
+    {
+      "id": "metadata_waterloo_4",
+      "group_id": "metadata_waterloo",
+      "type": "metadata",
+      "text": "Senior Software Developer positions in Waterloo",
+      "target_title": "Software Developer",
+      "skills": [
+        "Java",
+        "SQL"
+      ],
+      "filters": {
+        "location": "Waterloo"
+      }
+    },
+    {
+      "id": "metadata_waterloo_5",
+      "group_id": "metadata_waterloo",
+      "type": "metadata",
+      "text": "Java, SQL roles near Waterloo",
+      "target_title": "Software Developer",
+      "skills": [
+        "Java",
+        "SQL"
+      ],
+      "filters": {
+        "location": "Waterloo"
+      }
+    },
+    {
+      "id": "complex_backend_vs_bi_1",
+      "group_id": "complex_backend_vs_bi",
+      "type": "complex",
+      "text": "Backend Engineer building Python APIs and database services rather than reporting dashboards",
+      "target_title": "Backend Engineer",
+      "skills": [
+        "reporting dashboards"
+      ]
+    },
+    {
+      "id": "complex_backend_vs_bi_2",
+      "group_id": "complex_backend_vs_bi",
+      "type": "complex",
+      "text": "Find Backend Engineer roles centered on Python APIs and database services; exclude reporting dashboards",
+      "target_title": "Backend Engineer",
+      "skills": [
+        "reporting dashboards"
+      ]
+    },
+    {
+      "id": "complex_backend_vs_bi_3",
+      "group_id": "complex_backend_vs_bi",
+      "type": "complex",
+      "text": "Entry-level Backend Engineer doing Python APIs and database services instead of reporting dashboards",
+      "target_title": "Backend Engineer",
+      "skills": [
+        "reporting dashboards"
+      ]
+    },
+    {
+      "id": "complex_backend_vs_bi_4",
+      "group_id": "complex_backend_vs_bi",
+      "type": "complex",
+      "text": "Senior Backend Engineer responsible for Python APIs and database services, not reporting dashboards",
+      "target_title": "Backend Engineer",
+      "skills": [
+        "reporting dashboards"
+      ]
+    },
+    {
+      "id": "complex_backend_vs_bi_5",
+      "group_id": "complex_backend_vs_bi",
+      "type": "complex",
+      "text": "Jobs where the main work is Python APIs and database services and not reporting dashboards",
+      "target_title": "Backend Engineer",
+      "skills": [
+        "reporting dashboards"
+      ]
+    },
+    {
+      "id": "complex_data_vs_ml_1",
+      "group_id": "complex_data_vs_ml",
+      "type": "complex",
+      "text": "Data Engineer building reliable data ingestion rather than model training",
+      "target_title": "Data Engineer",
+      "skills": [
+        "model training"
+      ]
+    },
+    {
+      "id": "complex_data_vs_ml_2",
+      "group_id": "complex_data_vs_ml",
+      "type": "complex",
+      "text": "Find Data Engineer roles centered on reliable data ingestion; exclude model training",
+      "target_title": "Data Engineer",
+      "skills": [
+        "model training"
+      ]
+    },
+    {
+      "id": "complex_data_vs_ml_3",
+      "group_id": "complex_data_vs_ml",
+      "type": "complex",
+      "text": "Entry-level Data Engineer doing reliable data ingestion instead of model training",
+      "target_title": "Data Engineer",
+      "skills": [
+        "model training"
+      ]
+    },
+    {
+      "id": "complex_data_vs_ml_4",
+      "group_id": "complex_data_vs_ml",
+      "type": "complex",
+      "text": "Senior Data Engineer responsible for reliable data ingestion, not model training",
+      "target_title": "Data Engineer",
+      "skills": [
+        "model training"
+      ]
+    },
+    {
+      "id": "complex_data_vs_ml_5",
+      "group_id": "complex_data_vs_ml",
+      "type": "complex",
+      "text": "Jobs where the main work is reliable data ingestion and not model training",
+      "target_title": "Data Engineer",
+      "skills": [
+        "model training"
+      ]
+    },
+    {
+      "id": "complex_mlops_vs_research_1",
+      "group_id": "complex_mlops_vs_research",
+      "type": "complex",
+      "text": "MLOps Engineer building model serving and monitoring rather than academic model research",
+      "target_title": "MLOps Engineer",
+      "skills": [
+        "academic model research"
+      ]
+    },
+    {
+      "id": "complex_mlops_vs_research_2",
+      "group_id": "complex_mlops_vs_research",
+      "type": "complex",
+      "text": "Find MLOps Engineer roles centered on model serving and monitoring; exclude academic model research",
+      "target_title": "MLOps Engineer",
+      "skills": [
+        "academic model research"
+      ]
+    },
+    {
+      "id": "complex_mlops_vs_research_3",
+      "group_id": "complex_mlops_vs_research",
+      "type": "complex",
+      "text": "Entry-level MLOps Engineer doing model serving and monitoring instead of academic model research",
+      "target_title": "MLOps Engineer",
+      "skills": [
+        "academic model research"
+      ]
+    },
+    {
+      "id": "complex_mlops_vs_research_4",
+      "group_id": "complex_mlops_vs_research",
+      "type": "complex",
+      "text": "Senior MLOps Engineer responsible for model serving and monitoring, not academic model research",
+      "target_title": "MLOps Engineer",
+      "skills": [
+        "academic model research"
+      ]
+    },
+    {
+      "id": "complex_mlops_vs_research_5",
+      "group_id": "complex_mlops_vs_research",
+      "type": "complex",
+      "text": "Jobs where the main work is model serving and monitoring and not academic model research",
+      "target_title": "MLOps Engineer",
+      "skills": [
+        "academic model research"
+      ]
+    },
+    {
+      "id": "complex_frontend_a11y_1",
+      "group_id": "complex_frontend_a11y",
+      "type": "complex",
+      "text": "Frontend Engineer building accessible user interfaces rather than visual design only",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "visual design only"
+      ]
+    },
+    {
+      "id": "complex_frontend_a11y_2",
+      "group_id": "complex_frontend_a11y",
+      "type": "complex",
+      "text": "Find Frontend Engineer roles centered on accessible user interfaces; exclude visual design only",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "visual design only"
+      ]
+    },
+    {
+      "id": "complex_frontend_a11y_3",
+      "group_id": "complex_frontend_a11y",
+      "type": "complex",
+      "text": "Entry-level Frontend Engineer doing accessible user interfaces instead of visual design only",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "visual design only"
+      ]
+    },
+    {
+      "id": "complex_frontend_a11y_4",
+      "group_id": "complex_frontend_a11y",
+      "type": "complex",
+      "text": "Senior Frontend Engineer responsible for accessible user interfaces, not visual design only",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "visual design only"
+      ]
+    },
+    {
+      "id": "complex_frontend_a11y_5",
+      "group_id": "complex_frontend_a11y",
+      "type": "complex",
+      "text": "Jobs where the main work is accessible user interfaces and not visual design only",
+      "target_title": "Frontend Engineer",
+      "skills": [
+        "visual design only"
+      ]
+    },
+    {
+      "id": "similar_job_backend_api_1",
+      "group_id": "similar_job_backend_api",
+      "type": "similar_job",
+      "text": "Jobs similar to a junior backend engineer maintaining Python APIs and relational databases",
+      "target_title": "junior backend engineer",
+      "skills": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_backend_api_2",
+      "group_id": "similar_job_backend_api",
+      "type": "similar_job",
+      "text": "Alternative roles for a junior backend engineer maintaining Python APIs and relational databases",
+      "target_title": "junior backend engineer",
+      "skills": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_backend_api_3",
+      "group_id": "similar_job_backend_api",
+      "type": "similar_job",
+      "text": "Positions with comparable duties to a junior backend engineer maintaining Python APIs and relational databases",
+      "target_title": "junior backend engineer",
+      "skills": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_backend_api_4",
+      "group_id": "similar_job_backend_api",
+      "type": "similar_job",
+      "text": "Related jobs requiring Python, SQL and maintaining Python APIs and relational databases",
+      "target_title": "junior backend engineer",
+      "skills": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_backend_api_5",
+      "group_id": "similar_job_backend_api",
+      "type": "similar_job",
+      "text": "Find another role like a junior backend engineer maintaining Python APIs and relational databases",
+      "target_title": "junior backend engineer",
+      "skills": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_frontend_ui_1",
+      "group_id": "similar_job_frontend_ui",
+      "type": "similar_job",
+      "text": "Jobs similar to a frontend engineer building React component libraries",
+      "target_title": "frontend engineer",
+      "skills": [
+        "React",
+        "CSS"
+      ]
+    },
+    {
+      "id": "similar_job_frontend_ui_2",
+      "group_id": "similar_job_frontend_ui",
+      "type": "similar_job",
+      "text": "Alternative roles for a frontend engineer building React component libraries",
+      "target_title": "frontend engineer",
+      "skills": [
+        "React",
+        "CSS"
+      ]
+    },
+    {
+      "id": "similar_job_frontend_ui_3",
+      "group_id": "similar_job_frontend_ui",
+      "type": "similar_job",
+      "text": "Positions with comparable duties to a frontend engineer building React component libraries",
+      "target_title": "frontend engineer",
+      "skills": [
+        "React",
+        "CSS"
+      ]
+    },
+    {
+      "id": "similar_job_frontend_ui_4",
+      "group_id": "similar_job_frontend_ui",
+      "type": "similar_job",
+      "text": "Related jobs requiring React, CSS and building React component libraries",
+      "target_title": "frontend engineer",
+      "skills": [
+        "React",
+        "CSS"
+      ]
+    },
+    {
+      "id": "similar_job_frontend_ui_5",
+      "group_id": "similar_job_frontend_ui",
+      "type": "similar_job",
+      "text": "Find another role like a frontend engineer building React component libraries",
+      "target_title": "frontend engineer",
+      "skills": [
+        "React",
+        "CSS"
+      ]
+    },
+    {
+      "id": "similar_job_etl_1",
+      "group_id": "similar_job_etl",
+      "type": "similar_job",
+      "text": "Jobs similar to a data engineer operating batch ETL pipelines",
+      "target_title": "data engineer",
+      "skills": [
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "similar_job_etl_2",
+      "group_id": "similar_job_etl",
+      "type": "similar_job",
+      "text": "Alternative roles for a data engineer operating batch ETL pipelines",
+      "target_title": "data engineer",
+      "skills": [
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "similar_job_etl_3",
+      "group_id": "similar_job_etl",
+      "type": "similar_job",
+      "text": "Positions with comparable duties to a data engineer operating batch ETL pipelines",
+      "target_title": "data engineer",
+      "skills": [
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "similar_job_etl_4",
+      "group_id": "similar_job_etl",
+      "type": "similar_job",
+      "text": "Related jobs requiring SQL, Airflow and operating batch ETL pipelines",
+      "target_title": "data engineer",
+      "skills": [
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "similar_job_etl_5",
+      "group_id": "similar_job_etl",
+      "type": "similar_job",
+      "text": "Find another role like a data engineer operating batch ETL pipelines",
+      "target_title": "data engineer",
+      "skills": [
+        "SQL",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "similar_job_bi_1",
+      "group_id": "similar_job_bi",
+      "type": "similar_job",
+      "text": "Jobs similar to a BI analyst building executive dashboards",
+      "target_title": "BI analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_bi_2",
+      "group_id": "similar_job_bi",
+      "type": "similar_job",
+      "text": "Alternative roles for a BI analyst building executive dashboards",
+      "target_title": "BI analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_bi_3",
+      "group_id": "similar_job_bi",
+      "type": "similar_job",
+      "text": "Positions with comparable duties to a BI analyst building executive dashboards",
+      "target_title": "BI analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_bi_4",
+      "group_id": "similar_job_bi",
+      "type": "similar_job",
+      "text": "Related jobs requiring Power BI, SQL and building executive dashboards",
+      "target_title": "BI analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "similar_job_bi_5",
+      "group_id": "similar_job_bi",
+      "type": "similar_job",
+      "text": "Find another role like a BI analyst building executive dashboards",
+      "target_title": "BI analyst",
+      "skills": [
+        "Power BI",
+        "SQL"
+      ]
+    },
+    {
+      "id": "ambiguous_platform_1",
+      "group_id": "ambiguous_platform",
+      "type": "ambiguous",
+      "text": "Platform Engineer doing cloud and data platform work",
+      "target_title": "Platform Engineer",
+      "skills": [
+        "AWS",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_platform_2",
+      "group_id": "ambiguous_platform",
+      "type": "ambiguous",
+      "text": "Entry-level Platform Engineer with AWS, Python",
+      "target_title": "Platform Engineer",
+      "skills": [
+        "AWS",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_platform_3",
+      "group_id": "ambiguous_platform",
+      "type": "ambiguous",
+      "text": "What postings fit cloud and data platform work?",
+      "target_title": "Platform Engineer",
+      "skills": [
+        "AWS",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_platform_4",
+      "group_id": "ambiguous_platform",
+      "type": "ambiguous",
+      "text": "Roles combining cloud and data platform work and AWS, Python",
+      "target_title": "Platform Engineer",
+      "skills": [
+        "AWS",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_platform_5",
+      "group_id": "ambiguous_platform",
+      "type": "ambiguous",
+      "text": "Specialist in cloud and data platform work",
+      "target_title": "Platform Engineer",
+      "skills": [
+        "AWS",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_ai_generalist_1",
+      "group_id": "ambiguous_ai_generalist",
+      "type": "ambiguous",
+      "text": "AI Engineer doing a mix of LLM applications and infrastructure",
+      "target_title": "AI Engineer",
+      "skills": [
+        "Python",
+        "LLM"
+      ]
+    },
+    {
+      "id": "ambiguous_ai_generalist_2",
+      "group_id": "ambiguous_ai_generalist",
+      "type": "ambiguous",
+      "text": "Entry-level AI Engineer with Python, LLM",
+      "target_title": "AI Engineer",
+      "skills": [
+        "Python",
+        "LLM"
+      ]
+    },
+    {
+      "id": "ambiguous_ai_generalist_3",
+      "group_id": "ambiguous_ai_generalist",
+      "type": "ambiguous",
+      "text": "What postings fit a mix of LLM applications and infrastructure?",
+      "target_title": "AI Engineer",
+      "skills": [
+        "Python",
+        "LLM"
+      ]
+    },
+    {
+      "id": "ambiguous_ai_generalist_4",
+      "group_id": "ambiguous_ai_generalist",
+      "type": "ambiguous",
+      "text": "Roles combining a mix of LLM applications and infrastructure and Python, LLM",
+      "target_title": "AI Engineer",
+      "skills": [
+        "Python",
+        "LLM"
+      ]
+    },
+    {
+      "id": "ambiguous_ai_generalist_5",
+      "group_id": "ambiguous_ai_generalist",
+      "type": "ambiguous",
+      "text": "Specialist in a mix of LLM applications and infrastructure",
+      "target_title": "AI Engineer",
+      "skills": [
+        "Python",
+        "LLM"
+      ]
+    },
+    {
+      "id": "ambiguous_data_generalist_1",
+      "group_id": "ambiguous_data_generalist",
+      "type": "ambiguous",
+      "text": "Data Specialist doing analytics, engineering, and reporting",
+      "target_title": "Data Specialist",
+      "skills": [
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_data_generalist_2",
+      "group_id": "ambiguous_data_generalist",
+      "type": "ambiguous",
+      "text": "Entry-level Data Specialist with SQL, Python",
+      "target_title": "Data Specialist",
+      "skills": [
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_data_generalist_3",
+      "group_id": "ambiguous_data_generalist",
+      "type": "ambiguous",
+      "text": "What postings fit analytics, engineering, and reporting?",
+      "target_title": "Data Specialist",
+      "skills": [
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_data_generalist_4",
+      "group_id": "ambiguous_data_generalist",
+      "type": "ambiguous",
+      "text": "Roles combining analytics, engineering, and reporting and SQL, Python",
+      "target_title": "Data Specialist",
+      "skills": [
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_data_generalist_5",
+      "group_id": "ambiguous_data_generalist",
+      "type": "ambiguous",
+      "text": "Specialist in analytics, engineering, and reporting",
+      "target_title": "Data Specialist",
+      "skills": [
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_remote_unclear_1",
+      "group_id": "ambiguous_remote_unclear",
+      "type": "ambiguous",
+      "text": "Software Engineer doing remote-friendly product development",
+      "target_title": "Software Engineer",
+      "skills": [
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_remote_unclear_2",
+      "group_id": "ambiguous_remote_unclear",
+      "type": "ambiguous",
+      "text": "Entry-level Software Engineer with JavaScript, Python",
+      "target_title": "Software Engineer",
+      "skills": [
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_remote_unclear_3",
+      "group_id": "ambiguous_remote_unclear",
+      "type": "ambiguous",
+      "text": "What postings fit remote-friendly product development?",
+      "target_title": "Software Engineer",
+      "skills": [
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_remote_unclear_4",
+      "group_id": "ambiguous_remote_unclear",
+      "type": "ambiguous",
+      "text": "Roles combining remote-friendly product development and JavaScript, Python",
+      "target_title": "Software Engineer",
+      "skills": [
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_remote_unclear_5",
+      "group_id": "ambiguous_remote_unclear",
+      "type": "ambiguous",
+      "text": "Specialist in remote-friendly product development",
+      "target_title": "Software Engineer",
+      "skills": [
+        "JavaScript",
+        "Python"
+      ]
+    }
+  ]
+}

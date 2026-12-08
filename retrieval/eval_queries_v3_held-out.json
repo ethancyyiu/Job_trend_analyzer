@@ -1,0 +1,459 @@
+{
+  "benchmark_version": "v3",
+  "split": "held_out",
+  "pool": "full",
+  "max_id": 231941,
+  "query_source": "curated topic templates; no posting-derived labels",
+  "queries": [
+    {
+      "id": "role_sre_1",
+      "group_id": "role_sre",
+      "type": "role",
+      "text": "Site Reliability Engineer working on service reliability and incident response",
+      "target_title": "Site Reliability Engineer",
+      "skills": [
+        "Kubernetes",
+        "Prometheus"
+      ]
+    },
+    {
+      "id": "role_sre_2",
+      "group_id": "role_sre",
+      "type": "role",
+      "text": "Entry-level Site Reliability Engineer using Kubernetes, Prometheus",
+      "target_title": "Site Reliability Engineer",
+      "skills": [
+        "Kubernetes",
+        "Prometheus"
+      ]
+    },
+    {
+      "id": "role_sre_3",
+      "group_id": "role_sre",
+      "type": "role",
+      "text": "Site Reliability Engineer internship focused on service reliability and incident response",
+      "target_title": "Site Reliability Engineer",
+      "skills": [
+        "Kubernetes",
+        "Prometheus"
+      ]
+    },
+    {
+      "id": "role_sre_4",
+      "group_id": "role_sre",
+      "type": "role",
+      "text": "Senior Site Reliability Engineer leading service reliability and incident response",
+      "target_title": "Site Reliability Engineer",
+      "skills": [
+        "Kubernetes",
+        "Prometheus"
+      ]
+    },
+    {
+      "id": "role_sre_5",
+      "group_id": "role_sre",
+      "type": "role",
+      "text": "Site Reliability Engineer position requiring Kubernetes, Prometheus for service reliability and incident response",
+      "target_title": "Site Reliability Engineer",
+      "skills": [
+        "Kubernetes",
+        "Prometheus"
+      ]
+    },
+    {
+      "id": "role_security_ops_1",
+      "group_id": "role_security_ops",
+      "type": "role",
+      "text": "Security Operations Engineer working on cloud incident investigation",
+      "target_title": "Security Operations Engineer",
+      "skills": [
+        "SIEM",
+        "AWS"
+      ]
+    },
+    {
+      "id": "role_security_ops_2",
+      "group_id": "role_security_ops",
+      "type": "role",
+      "text": "Entry-level Security Operations Engineer using SIEM, AWS",
+      "target_title": "Security Operations Engineer",
+      "skills": [
+        "SIEM",
+        "AWS"
+      ]
+    },
+    {
+      "id": "role_security_ops_3",
+      "group_id": "role_security_ops",
+      "type": "role",
+      "text": "Security Operations Engineer internship focused on cloud incident investigation",
+      "target_title": "Security Operations Engineer",
+      "skills": [
+        "SIEM",
+        "AWS"
+      ]
+    },
+    {
+      "id": "role_security_ops_4",
+      "group_id": "role_security_ops",
+      "type": "role",
+      "text": "Senior Security Operations Engineer leading cloud incident investigation",
+      "target_title": "Security Operations Engineer",
+      "skills": [
+        "SIEM",
+        "AWS"
+      ]
+    },
+    {
+      "id": "role_security_ops_5",
+      "group_id": "role_security_ops",
+      "type": "role",
+      "text": "Security Operations Engineer position requiring SIEM, AWS for cloud incident investigation",
+      "target_title": "Security Operations Engineer",
+      "skills": [
+        "SIEM",
+        "AWS"
+      ]
+    },
+    {
+      "id": "skills_rust_wasm_1",
+      "group_id": "skills_rust_wasm",
+      "type": "skills",
+      "text": "Jobs using Rust, WebAssembly for browser-side systems code",
+      "target_title": "Systems Developer",
+      "skills": [
+        "Rust",
+        "WebAssembly"
+      ]
+    },
+    {
+      "id": "skills_rust_wasm_2",
+      "group_id": "skills_rust_wasm",
+      "type": "skills",
+      "text": "Systems Developer with Rust, WebAssembly experience",
+      "target_title": "Systems Developer",
+      "skills": [
+        "Rust",
+        "WebAssembly"
+      ]
+    },
+    {
+      "id": "skills_rust_wasm_3",
+      "group_id": "skills_rust_wasm",
+      "type": "skills",
+      "text": "browser-side systems code roles requiring Rust, WebAssembly",
+      "target_title": "Systems Developer",
+      "skills": [
+        "Rust",
+        "WebAssembly"
+      ]
+    },
+    {
+      "id": "skills_rust_wasm_4",
+      "group_id": "skills_rust_wasm",
+      "type": "skills",
+      "text": "Entry-level work applying Rust, WebAssembly to browser-side systems code",
+      "target_title": "Systems Developer",
+      "skills": [
+        "Rust",
+        "WebAssembly"
+      ]
+    },
+    {
+      "id": "skills_rust_wasm_5",
+      "group_id": "skills_rust_wasm",
+      "type": "skills",
+      "text": "Senior specialist using Rust, WebAssembly for browser-side systems code",
+      "target_title": "Systems Developer",
+      "skills": [
+        "Rust",
+        "WebAssembly"
+      ]
+    },
+    {
+      "id": "skills_opencv_1",
+      "group_id": "skills_opencv",
+      "type": "skills",
+      "text": "Jobs using OpenCV, Python for image detection pipelines",
+      "target_title": "Computer Vision Engineer",
+      "skills": [
+        "OpenCV",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_opencv_2",
+      "group_id": "skills_opencv",
+      "type": "skills",
+      "text": "Computer Vision Engineer with OpenCV, Python experience",
+      "target_title": "Computer Vision Engineer",
+      "skills": [
+        "OpenCV",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_opencv_3",
+      "group_id": "skills_opencv",
+      "type": "skills",
+      "text": "image detection pipelines roles requiring OpenCV, Python",
+      "target_title": "Computer Vision Engineer",
+      "skills": [
+        "OpenCV",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_opencv_4",
+      "group_id": "skills_opencv",
+      "type": "skills",
+      "text": "Entry-level work applying OpenCV, Python to image detection pipelines",
+      "target_title": "Computer Vision Engineer",
+      "skills": [
+        "OpenCV",
+        "Python"
+      ]
+    },
+    {
+      "id": "skills_opencv_5",
+      "group_id": "skills_opencv",
+      "type": "skills",
+      "text": "Senior specialist using OpenCV, Python for image detection pipelines",
+      "target_title": "Computer Vision Engineer",
+      "skills": [
+        "OpenCV",
+        "Python"
+      ]
+    },
+    {
+      "id": "metadata_ottawa_1",
+      "group_id": "metadata_ottawa",
+      "type": "metadata",
+      "text": "Cybersecurity Analyst jobs in Ottawa using SIEM, Python",
+      "target_title": "Cybersecurity Analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ],
+      "filters": {
+        "location": "Ottawa"
+      }
+    },
+    {
+      "id": "metadata_ottawa_2",
+      "group_id": "metadata_ottawa",
+      "type": "metadata",
+      "text": "Entry-level Cybersecurity Analyst in Ottawa",
+      "target_title": "Cybersecurity Analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ],
+      "filters": {
+        "location": "Ottawa"
+      }
+    },
+    {
+      "id": "metadata_ottawa_3",
+      "group_id": "metadata_ottawa",
+      "type": "metadata",
+      "text": "Cybersecurity Analyst internship based in Ottawa",
+      "target_title": "Cybersecurity Analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ],
+      "filters": {
+        "location": "Ottawa"
+      }
+    },
+    {
+      "id": "metadata_ottawa_4",
+      "group_id": "metadata_ottawa",
+      "type": "metadata",
+      "text": "Senior Cybersecurity Analyst positions in Ottawa",
+      "target_title": "Cybersecurity Analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ],
+      "filters": {
+        "location": "Ottawa"
+      }
+    },
+    {
+      "id": "metadata_ottawa_5",
+      "group_id": "metadata_ottawa",
+      "type": "metadata",
+      "text": "SIEM, Python roles near Ottawa",
+      "target_title": "Cybersecurity Analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ],
+      "filters": {
+        "location": "Ottawa"
+      }
+    },
+    {
+      "id": "complex_geospatial_1",
+      "group_id": "complex_geospatial",
+      "type": "complex",
+      "text": "Geospatial Engineer building map data pipelines and spatial databases rather than generic web analytics",
+      "target_title": "Geospatial Engineer",
+      "skills": [
+        "generic web analytics"
+      ]
+    },
+    {
+      "id": "complex_geospatial_2",
+      "group_id": "complex_geospatial",
+      "type": "complex",
+      "text": "Find Geospatial Engineer roles centered on map data pipelines and spatial databases; exclude generic web analytics",
+      "target_title": "Geospatial Engineer",
+      "skills": [
+        "generic web analytics"
+      ]
+    },
+    {
+      "id": "complex_geospatial_3",
+      "group_id": "complex_geospatial",
+      "type": "complex",
+      "text": "Entry-level Geospatial Engineer doing map data pipelines and spatial databases instead of generic web analytics",
+      "target_title": "Geospatial Engineer",
+      "skills": [
+        "generic web analytics"
+      ]
+    },
+    {
+      "id": "complex_geospatial_4",
+      "group_id": "complex_geospatial",
+      "type": "complex",
+      "text": "Senior Geospatial Engineer responsible for map data pipelines and spatial databases, not generic web analytics",
+      "target_title": "Geospatial Engineer",
+      "skills": [
+        "generic web analytics"
+      ]
+    },
+    {
+      "id": "complex_geospatial_5",
+      "group_id": "complex_geospatial",
+      "type": "complex",
+      "text": "Jobs where the main work is map data pipelines and spatial databases and not generic web analytics",
+      "target_title": "Geospatial Engineer",
+      "skills": [
+        "generic web analytics"
+      ]
+    },
+    {
+      "id": "similar_job_threat_1",
+      "group_id": "similar_job_threat",
+      "type": "similar_job",
+      "text": "Jobs similar to a security analyst investigating threats and alerts",
+      "target_title": "security analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ]
+    },
+    {
+      "id": "similar_job_threat_2",
+      "group_id": "similar_job_threat",
+      "type": "similar_job",
+      "text": "Alternative roles for a security analyst investigating threats and alerts",
+      "target_title": "security analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ]
+    },
+    {
+      "id": "similar_job_threat_3",
+      "group_id": "similar_job_threat",
+      "type": "similar_job",
+      "text": "Positions with comparable duties to a security analyst investigating threats and alerts",
+      "target_title": "security analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ]
+    },
+    {
+      "id": "similar_job_threat_4",
+      "group_id": "similar_job_threat",
+      "type": "similar_job",
+      "text": "Related jobs requiring SIEM, Python and investigating threats and alerts",
+      "target_title": "security analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ]
+    },
+    {
+      "id": "similar_job_threat_5",
+      "group_id": "similar_job_threat",
+      "type": "similar_job",
+      "text": "Find another role like a security analyst investigating threats and alerts",
+      "target_title": "security analyst",
+      "skills": [
+        "SIEM",
+        "Python"
+      ]
+    },
+    {
+      "id": "ambiguous_french_1",
+      "group_id": "ambiguous_french",
+      "type": "ambiguous",
+      "text": "Analyste de données doing tableaux de bord et analyse de données",
+      "target_title": "Analyste de données",
+      "skills": [
+        "SQL",
+        "Power BI"
+      ]
+    },
+    {
+      "id": "ambiguous_french_2",
+      "group_id": "ambiguous_french",
+      "type": "ambiguous",
+      "text": "Entry-level Analyste de données with SQL, Power BI",
+      "target_title": "Analyste de données",
+      "skills": [
+        "SQL",
+        "Power BI"
+      ]
+    },
+    {
+      "id": "ambiguous_french_3",
+      "group_id": "ambiguous_french",
+      "type": "ambiguous",
+      "text": "What postings fit tableaux de bord et analyse de données?",
+      "target_title": "Analyste de données",
+      "skills": [
+        "SQL",
+        "Power BI"
+      ]
+    },
+    {
+      "id": "ambiguous_french_4",
+      "group_id": "ambiguous_french",
+      "type": "ambiguous",
+      "text": "Roles combining tableaux de bord et analyse de données and SQL, Power BI",
+      "target_title": "Analyste de données",
+      "skills": [
+        "SQL",
+        "Power BI"
+      ]
+    },
+    {
+      "id": "ambiguous_french_5",
+      "group_id": "ambiguous_french",
+      "type": "ambiguous",
+      "text": "Specialist in tableaux de bord et analyse de données",
+      "target_title": "Analyste de données",
+      "skills": [
+        "SQL",
+        "Power BI"
+      ]
+    }
+  ]
+}
